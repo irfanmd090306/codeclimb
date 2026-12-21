@@ -1,0 +1,54 @@
+"""User model helpers. Passwords are only ever stored as werkzeug hashes."""
+import uuid
+
+from werkzeug.security import check_password_hash, generate_password_hash
+
+from database import execute, query_one
+from services.security import utcnow_iso
+
+
+def create_user(name, email, password):
+    user_id = str(uuid.uuid4())
+    now = utcnow_iso()
+    execute(
+        "INSERT INTO users (id, name, email, password_hash, created_at, updated_at) "
+        "VALUES (?, ?, ?, ?, ?, ?)",
+        (user_id, name, email.lower(), generate_password_hash(password), now, now),
+    )
+    return get_user_by_id(user_id)
+
+
+def get_user_by_email(email):
+    return query_one("SELECT * FROM users WHERE email = ?", (email.lower(),))
+
+
+def get_user_by_id(user_id):
+    return query_one("SELECT * FROM users WHERE id = ?", (user_id,))
+
+
+def check_password(user, password):
+    return check_password_hash(user["password_hash"], password)
+
+
+def update_profile(user_id, name):
+    execute(
+        "UPDATE users SET name = ?, updated_at = ? WHERE id = ?",
+        (name, utcnow_iso(), user_id),
+    )
+    return get_user_by_id(user_id)
+
+
+def set_password(user_id, password):
+    execute(
+        "UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?",
+        (generate_password_hash(password), utcnow_iso(), user_id),
+    )
+
+
+def public_user(user):
+    return {
+        "id": user["id"],
+        "name": user["name"],
+        "email": user["email"],
+        "created_at": user["created_at"],
+    }
