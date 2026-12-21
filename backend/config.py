@@ -29,6 +29,18 @@ class Config:
         SECRET_KEY = secrets.token_hex(32)
 
     JWT_EXPIRY_HOURS = int(os.environ.get("JWT_EXPIRY_HOURS", "24"))
+
+    # Admin allowlist: comma-separated emails that are promoted to admin on
+    # register/login. This is how the FIRST admin is created (set it in the
+    # server environment, then register/login with that email) — there is no
+    # hardcoded admin account or password. Further admins are promoted via
+    # POST /api/admin/users/<id>/promote. Removing an email here does not
+    # demote an existing admin; use the demote endpoint for that.
+    ADMIN_EMAILS = [
+        email.strip().lower()
+        for email in os.environ.get("ADMIN_EMAILS", "").split(",")
+        if email.strip()
+    ]
     PASSWORD_RESET_EXPIRY_MINUTES = int(
         os.environ.get("PASSWORD_RESET_EXPIRY_MINUTES", "60")
     )

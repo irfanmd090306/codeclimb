@@ -20,6 +20,7 @@ from flask import Flask, jsonify, request
 
 import database
 from config import Config
+from routes.admin import admin_bp
 from routes.ai_tutor import ai_tutor_bp
 from routes.auth import auth_bp
 from routes.certificates import certificates_bp
@@ -36,6 +37,7 @@ def create_app(config_overrides=None):
     database.init_app(app)
 
     app.register_blueprint(auth_bp)
+    app.register_blueprint(admin_bp)
     app.register_blueprint(courses_bp)
     app.register_blueprint(certificates_bp)
     app.register_blueprint(ai_tutor_bp)

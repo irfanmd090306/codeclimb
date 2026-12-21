@@ -20,13 +20,15 @@ backend/
     certificates.py    Issue (only after completion) + public verify by ID
     ai_tutor.py        AI tutor endpoint (explain/debug/practice/interview/code)
     code_execution.py  Run code via external sandbox (Piston/Judge0)
-  models/              user.py, progress.py, certificate.py
+    admin.py           Admin-only API (overview/users/certificates/announcements)
+  models/              user.py, progress.py, certificate.py, announcement.py, audit_log.py
   services/
     security.py        JWT auth, validation, rate limiting
     ai_service.py      Gemini/OpenAI proxy — keys from server env only
     execution_service.py  Piston/Judge0 proxy — code never runs on this server
     email_service.py   STUB: connect a real email provider before launch
   tests/test_smoke.py  Register/login/progress/certificate/AI-error smoke tests
+  tests/test_admin.py  Admin allowlist/403/overview/revoke/promote-guard tests
 ```
 
 ## Run locally
@@ -62,6 +64,29 @@ development only. In production set
 | POST | `/api/ai/tutor` | JWT | AI tutor: mode, message, code, language en/te |
 | GET | `/api/code/languages` | – | Supported run languages |
 | POST | `/api/code/run` | JWT | Run python/java/c/cpp/javascript in sandbox |
+| GET | `/api/admin/overview` | Admin JWT | Real counts (users/completions/certificates/…) |
+| GET | `/api/admin/users?q=&page=&per_page=` | Admin JWT | Search/paginate users (no hashes) |
+| GET | `/api/admin/users/<id>` | Admin JWT | User + enrolments + certificates |
+| POST | `/api/admin/users/<id>/promote` · `/demote` | Admin JWT | Grant/remove admin (self/last-admin guarded) |
+| GET | `/api/admin/certificates?q=` | Admin JWT | Search/paginate certificates |
+| POST | `/api/admin/certificates/<id>/revoke` | Admin JWT | Revoke (optional reason); verify then reports invalid |
+| GET/POST | `/api/admin/announcements` | Admin JWT | List (`?active=1`) / create announcement |
+| POST | `/api/admin/announcements/<id>/deactivate` | Admin JWT | Deactivate announcement |
+| GET | `/api/admin/audit-log` | Admin JWT | Recorded admin actions |
+| GET | `/api/admin/export/users.csv` | Admin JWT | CSV export (no password hashes) |
+
+## Admin access
+
+There is **no default admin account or password**. To create the first
+admin, set `ADMIN_EMAILS=you@example.com` in the server environment, then
+register (or log in) with that email — the account is promoted
+(`users.is_admin`) automatically. Further admins are promoted/demoted via
+the admin API (an admin cannot demote themselves or the last admin).
+Removing an email from `ADMIN_EMAILS` does not demote an existing admin.
+Non-admin JWTs get `403` on every `/api/admin/*` endpoint, and every
+mutating admin action is written to the `admin_audit_log` table.
+Equivalent CLI promotion on the server, if ever needed:
+`UPDATE users SET is_admin = 1 WHERE email = 'you@example.com';`
 
 ## Security notes
 

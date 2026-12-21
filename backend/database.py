@@ -21,6 +21,7 @@ SCHEMA = [
         name VARCHAR(120) NOT NULL,
         email VARCHAR(254) NOT NULL UNIQUE,
         password_hash VARCHAR(255) NOT NULL,
+        is_admin INT NOT NULL DEFAULT 0,
         created_at VARCHAR(40) NOT NULL,
         updated_at VARCHAR(40) NOT NULL
     )
@@ -57,9 +58,42 @@ SCHEMA = [
         course_name VARCHAR(200) NOT NULL,
         student_name VARCHAR(120) NOT NULL,
         issued_at VARCHAR(40) NOT NULL,
+        revoked_at VARCHAR(40),
+        revoked_by VARCHAR(36),
+        revoke_reason VARCHAR(500),
         UNIQUE (user_id, course_id)
     )
     """,
+    """
+    CREATE TABLE IF NOT EXISTS announcements (
+        id VARCHAR(36) PRIMARY KEY,
+        title VARCHAR(200) NOT NULL,
+        body VARCHAR(2000) NOT NULL,
+        is_active INT NOT NULL DEFAULT 1,
+        created_by VARCHAR(36),
+        created_at VARCHAR(40) NOT NULL,
+        updated_at VARCHAR(40) NOT NULL
+    )
+    """,
+    """
+    CREATE TABLE IF NOT EXISTS admin_audit_log (
+        id VARCHAR(36) PRIMARY KEY,
+        admin_user_id VARCHAR(36) NOT NULL,
+        action VARCHAR(80) NOT NULL,
+        target_type VARCHAR(40),
+        target_id VARCHAR(120),
+        details VARCHAR(1000),
+        created_at VARCHAR(40) NOT NULL
+    )
+    """,
+]
+
+# Columns added after the first release; applied to existing databases too.
+_MIGRATIONS = [
+    ("users", "is_admin", "ALTER TABLE users ADD COLUMN is_admin INT NOT NULL DEFAULT 0"),
+    ("certificates", "revoked_at", "ALTER TABLE certificates ADD COLUMN revoked_at VARCHAR(40)"),
+    ("certificates", "revoked_by", "ALTER TABLE certificates ADD COLUMN revoked_by VARCHAR(36)"),
+    ("certificates", "revoke_reason", "ALTER TABLE certificates ADD COLUMN revoke_reason VARCHAR(500)"),
 ]
 
 
@@ -138,9 +172,39 @@ def query_all(sql, params=()):
     return [dict(row) for row in cursor.fetchall()]
 
 
+def table_exists(name):
+    if is_mysql():
+        row = query_one(
+            "SELECT TABLE_NAME AS name FROM information_schema.TABLES "
+            "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?",
+            (name,),
+        )
+    else:
+        row = query_one(
+            "SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?",
+            (name,),
+        )
+    return row is not None
+
+
+def _column_exists(table, column):
+    if is_mysql():
+        row = query_one(
+            "SELECT COLUMN_NAME AS name FROM information_schema.COLUMNS "
+            "WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ? AND COLUMN_NAME = ?",
+            (table, column),
+        )
+        return row is not None
+    rows = query_all(f"PRAGMA table_info({table})")
+    return any(row.get("name") == column for row in rows)
+
+
 def init_db():
     for statement in SCHEMA:
         execute(statement)
+    for table, column, ddl in _MIGRATIONS:
+        if not _column_exists(table, column):
+            execute(ddl)
 
 
 def init_app(app):
