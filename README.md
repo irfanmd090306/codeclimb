@@ -4,7 +4,7 @@ A Telugu-first, 100% free learning platform: 5 levels from Python to AI, 12 tren
 
 **Live:** https://irfanmd090306.github.io/codeclimb/
 
-Built by Mohammad Irfan, B.Tech AI & ML student at BITS Warangal.
+Built by Irfan Mohammad, B.Tech AI & ML student at BITS Warangal.
 
 ## Structure
 
