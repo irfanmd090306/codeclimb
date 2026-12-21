@@ -60,6 +60,7 @@ def login():
     # Same generic error either way, so emails cannot be enumerated.
     if not user or not user_model.check_password(user, password):
         return jsonify(error="Invalid email or password"), 401
+    user = user_model.sync_allowlisted_admin(user)
     return jsonify(token=issue_token(user["id"]), user=user_model.public_user(user))
 
 

@@ -44,4 +44,7 @@ def verify(certificate_id):
     certificate = certificate_model.get_certificate(certificate_id.strip().upper())
     if not certificate:
         return jsonify(valid=False, error="Certificate not found"), 404
-    return jsonify(certificate=certificate_model.public_certificate(certificate))
+    public = certificate_model.public_certificate(certificate)
+    if not public["valid"]:
+        return jsonify(valid=False, error="Certificate revoked", certificate=public)
+    return jsonify(valid=True, certificate=public)
