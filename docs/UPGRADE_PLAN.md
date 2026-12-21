@@ -63,6 +63,17 @@ testimonials.
   timeouts. Student code never runs on the API server.
 - Security: parameterized SQL everywhere, CORS restricted by env, security
   headers, request-size cap, generic auth errors (no email enumeration).
+- Admin API (`routes/admin.py`, admin JWT only, non-admins get 403):
+  overview with real counts (users, completions, certificates, revocations,
+  announcements; doubts counted automatically if/when a doubts table exists),
+  user search/pagination/detail (never password hashes), promote/demote with
+  self- and last-admin guards, certificate list + revoke (public verify then
+  reports invalid), announcements create/list/deactivate, audit log of every
+  mutating admin action, and a users CSV export. First admin is bootstrapped
+  only via the `ADMIN_EMAILS` server-env allowlist (promoted on
+  register/login) or a manual SQL update on the server — no hardcoded admin
+  account or password. The admin *page* UI is frontend work (Phase B); this
+  is the API it will call.
 
 ### Phase B — Frontend professionalization (next, on GitHub Pages)
 - Split the single page into organized static files (HTML/CSS/JS modules,
@@ -127,8 +138,8 @@ index.html          Live static frontend (GitHub Pages entry point)
 README.md
 backend/
   app.py  config.py  database.py  requirements.txt  .env.example
-  routes/    auth, courses, certificates, ai_tutor, code_execution
-  models/    user, progress, certificate
+  routes/    auth, courses, certificates, ai_tutor, code_execution, admin
+  models/    user, progress, certificate, announcement, audit_log
   services/  security, ai_service, execution_service, email_service (stub)
   tests/     smoke tests
 docs/
@@ -166,7 +177,11 @@ python3 -m py_compile app.py config.py database.py routes/*.py models/*.py servi
 python3 -m unittest discover -s tests -v
 ```
 
-Smoke tests cover register → login → certificate refused before completion →
+Admin tests (`tests/test_admin.py`) cover allowlist promotion at register,
+non-admin 403 / unauthenticated 401, overview counts, user search without
+password hashes, certificate revoke → public verify invalid, promote/demote
+guards, announcements, CSV export, and audit-log entries. Smoke tests cover
+register → login → certificate refused before completion →
 progress to 100% → certificate issued → public verify → AI endpoint returns a
 clean 503 with no key configured → unauthenticated request rejected. They use
 a temporary SQLite DB and need no network or API keys.
@@ -199,8 +214,9 @@ Deploy steps (any host):
    `gunicorn app:app --bind 0.0.0.0:$PORT` (working directory `backend/`).
 2. Provision MySQL; set environment variables from `backend/.env.example`:
    `FLASK_ENV=production`, strong `SECRET_KEY`, `DATABASE_URL`,
-   `CORS_ORIGINS=https://irfanmd090306.github.io`, one AI key, execution
-   provider settings. Never commit real values.
+   `CORS_ORIGINS=https://irfanmd090306.github.io`, `ADMIN_EMAILS` (your
+   email, for first-admin bootstrap), one AI key, execution provider
+   settings. Never commit real values.
 3. Confirm `GET /api/health` on the public API URL.
 4. Point the frontend at the API base URL (single config constant), test the
    manual checklist above, then announce.
