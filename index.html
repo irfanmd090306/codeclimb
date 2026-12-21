@@ -1771,6 +1771,45 @@ button,a{transition:transform .16s ease,background-color .16s ease,border-color 
 .ccp-navlink:hover{color:var(--text);background:var(--surface2)}
 header nav button{white-space:nowrap}@media(max-width:1279px){header .ccp-navlink{display:none}}@media(max-width:900px){.ccp-grid,.ccp-paths{grid-template-columns:repeat(2,1fr)}.ccp-stats{grid-template-columns:repeat(3,1fr)}.ccp-navlink{display:none}}
 @media(max-width:560px){.ccp-grid,.ccp-grid2,.ccp-paths{grid-template-columns:1fr}.ccp-stats{grid-template-columns:repeat(2,1fr)}.ccp-stat:last-child{grid-column:span 2}.ccp-tabs{order:3;width:100%;flex-wrap:wrap;padding-bottom:.2rem}.ccp-tab{white-space:nowrap}.ccp-hero{padding-top:1.2rem}}
+/* Admin panel (device-local) */
+.cca-subnav{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0 1rem}
+.cca-scope{border:1px solid var(--accent);background:var(--surface);border-radius:16px;padding:.9rem 1.1rem;margin-top:1rem;line-height:1.65;font-size:.92rem;color:var(--dim)}
+.cca-scope strong{color:var(--text)}
+.cca-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem;margin-top:1rem}
+.cca-stat{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1rem;box-shadow:var(--ccp-shadow)}
+.cca-stat b{display:block;font-size:1.7rem;letter-spacing:-.03em;color:var(--text)}
+.cca-stat span{font-size:.78rem;color:var(--dim);font-weight:700}
+.cca-barrow{display:grid;grid-template-columns:minmax(120px,190px) 1fr 3rem;gap:.6rem;align-items:center;margin:.5rem 0;font-size:.88rem}
+.cca-barrow .nm{color:var(--dim);font-weight:700;overflow-wrap:anywhere}
+.cca-barrow .vl{text-align:right;font-weight:900;color:var(--text)}
+.cca-track{height:.7rem;background:var(--surface2);border-radius:999px;overflow:hidden}
+.cca-track i{display:block;height:100%;background:var(--accent);border-radius:999px}
+.cca-days{display:flex;gap:.5rem;align-items:stretch;height:130px;margin-top:1rem}
+.cca-day{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.3rem;min-width:0}
+.cca-day i{display:block;width:100%;max-width:46px;background:var(--accent);border-radius:8px 8px 0 0;min-height:3px}
+.cca-day b{font-size:.85rem;color:var(--text)}
+.cca-day span{font-size:.7rem;color:var(--dim);font-weight:700}
+.cca-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.7rem;margin-top:.7rem}
+.cca-field span{display:block;font-size:.7rem;font-weight:900;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.15rem}
+.cca-field b{color:var(--text);overflow-wrap:anywhere}
+.cca-list{margin-top:1rem;display:grid;gap:.8rem}
+.cca-toggle[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.cca-check{display:flex;gap:.65rem;align-items:flex-start;margin:.9rem 0;line-height:1.55;color:var(--dim);font-size:.94rem}
+.cca-check input{width:1.15rem;height:1.15rem;margin-top:.15rem;accent-color:var(--accent);flex:none}
+.cca-check strong{color:var(--text)}
+details.cca-details{margin-top:.7rem}
+details.cca-details>summary{cursor:pointer;font-weight:800;color:var(--text);padding:.35rem 0}
+.cca-topics{margin:.4rem 0 .8rem;padding-left:1.15rem;color:var(--dim);line-height:1.7;font-size:.92rem}
+.cca-seg{font-weight:900;color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;margin:.8rem 0 .2rem}
+#ccp-announce{margin:1.2rem 0 0;border:1px solid var(--accent);background:var(--surface);color:var(--text);border-radius:18px;padding:1rem 1.15rem;display:flex;gap:.8rem;align-items:flex-start;line-height:1.6;box-shadow:var(--ccp-shadow)}
+#ccp-announce p{margin:0;flex:1;overflow-wrap:anywhere}
+#ccp-announce button{flex:none}
+#cca-maintbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--surface);color:var(--text);border-top:2px solid var(--danger,#f87171);padding:.8rem 1rem calc(.8rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;text-align:center;font-weight:700;line-height:1.5}
+#cca-maintblock{position:fixed;inset:0;z-index:80;background:var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:1.2rem;text-align:center}
+#cca-maintblock .box{max-width:34rem}
+#cca-maintblock h2{font-size:clamp(1.7rem,5vw,2.6rem);letter-spacing:-.03em;margin:.4rem 0 .6rem}
+#cca-maintblock p{color:var(--dim);line-height:1.7}
+@media(max-width:560px){.cca-barrow{grid-template-columns:96px 1fr 2.4rem}.cca-stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 <div id="ccp" role="dialog" aria-modal="true" aria-label="CodeClimb Pro">
   <div class="ccp-top"><div class="ccp-topin">
@@ -2024,7 +2063,7 @@ var MCQ=[
 function renderPractice(){
  var p=pro();var dayIndex=Math.floor(Date.now()/86400000)%DSA.length;var daily=DSA[dayIndex];
  $("#ccp-main").innerHTML=hero("Practice & challenges","Daily challenge, DSA, MCQ tests.","Solve with real test cases in JavaScript, take a timed-feel MCQ test, and climb the leaderboard of profiles on this device (labelled local — no fake global ranks).")
- +'<article class="ccp-card"><div class="ccp-kicker">Daily challenge · '+daily.level+'</div><h3>'+esc(daily.name)+'</h3><p>'+esc(daily.desc)+'</p><button class="ccp-btn primary" data-dsa="'+dayIndex+'">Solve today\'s challenge</button></article>'
+ +'<article class="ccp-card"><div class="ccp-kicker">Daily challenge · '+daily.level+'</div><h3>'+esc(daily.name)+'</h3><p>'+esc(daily.desc)+'</p><button class="ccp-btn primary" data-dsa="'+dayIndex+'">Solve today\'s challenge</button>'+customChallengeHTML()+'</article>'
  +'<h3 style="margin:1.4rem 0 0">DSA practice — easy, medium, hard</h3><div class="ccp-grid">'+DSA.map(function(d,i){var solved=p.solved.indexOf(d.name)>-1;return '<article class="ccp-card"><span class="ccp-pill '+(solved?"on":"")+'">'+d.level+(solved?" · Solved ✓":"")+'</span><h3>'+esc(d.name)+'</h3><p>'+esc(d.desc)+'</p><p class="ccp-note">'+d.tests.length+' test cases</p><button class="ccp-btn" data-dsa="'+i+'">Solve</button></article>'}).join("")+'</div>'
  +'<div class="ccp-grid2"><article class="ccp-card"><h3>MCQ test — 12 questions</h3><p>Python, DSA, SQL, Java, AI and web. Instant score, saved to your dashboard activity.</p><button class="ccp-btn primary" id="ccp-mcqtest">Start MCQ test</button><div id="ccp-mcqbox"></div></article>'
  +'<article class="ccp-card"><h3>Leaderboard (this device)</h3><div id="ccp-board">Loading…</div><p class="ccp-note">Local profiles only on the static build — honest ranks, no invented students.</p></article></div>';
@@ -2071,14 +2110,14 @@ function renderCertificates(prefill,certData){
  currentUser().then(function(user){
   var d=db();var certs=user?d.certificates.filter(function(c){return c.userId===user.id}):[];
   var html=hero("Certificates","Earned, never bought.","Certificates are issued only after you actually pass a level test. Each carries your name, course, date, a unique ID and a QR code with a checksum. Scanning it only checks that the details in the QR link match that checksum — it is not proof that CodeClimb issued the certificate or that the course was completed. Proof of issuance/completion requires backend registry verification, which is not live yet. Typing an ID alone checks this browser's records only.");
-  if(certs.length){html+='<div class="ccp-grid2">'+certs.map(function(c,i){return '<article class="ccp-cert"><div class="ccp-kicker">CodeClimb Certificate</div><h3>'+esc(user.name)+'</h3><p>completed <strong>Level '+c.level+'</strong> · Score '+c.score+'/'+c.total+'</p><p class="ccp-note">Issued '+esc(new Date(c.issuedAt).toLocaleDateString())+' · ID <strong>'+esc(c.certId)+'</strong></p><div class="ccp-qr" id="ccp-qr-'+i+'" aria-label="QR code for certificate '+esc(c.certId)+'"></div><p class="ccp-note">Scan to check the QR checksum only — not proof of issuance</p><div class="ccp-row" style="justify-content:center"><button class="ccp-btn" data-copycert="'+esc(c.certId)+'">Copy ID</button></div></article>'}).join("")+"</div>"}
+  if(certs.length){html+='<div class="ccp-grid2">'+certs.map(function(c,i){return '<article class="ccp-cert"><div class="ccp-kicker">CodeClimb Certificate</div><h3>'+esc(user.name)+'</h3><p>completed <strong>Level '+c.level+'</strong> · Score '+c.score+'/'+c.total+'</p><p class="ccp-note">Issued '+esc(new Date(c.issuedAt).toLocaleDateString())+' · ID <strong>'+esc(c.certId)+'</strong></p>'+(c.revoked?'<p><span class="ccp-pill" style="color:var(--danger);border-color:var(--danger)">Revoked by admin</span></p>':"")+'<div class="ccp-qr" id="ccp-qr-'+i+'" aria-label="QR code for certificate '+esc(c.certId)+'"></div><p class="ccp-note">Scan to check the QR checksum only — not proof of issuance</p><div class="ccp-row" style="justify-content:center"><button class="ccp-btn" data-copycert="'+esc(c.certId)+'">Copy ID</button></div></article>'}).join("")+"</div>"}
   else html+='<article class="ccp-card"><h3>No certificate yet</h3><p>'+(user?"Complete a level's lessons, pass its test, and your certificate with QR code appears here automatically.":"Login first, then pass a level test — certificates are tied to your profile.")+'</p><div class="ccp-row"><button class="ccp-btn primary" id="ccp-earn">Go to dashboard</button></div></article>';
   html+='<article class="ccp-card" style="margin-top:1rem"><h3>Check a certificate</h3><label class="ccp-label" for="ccp-verifyid">Certificate ID</label><input class="ccp-input" id="ccp-verifyid" placeholder="e.g. CC-XXXXXX" value="'+esc(prefill||"")+'"><div class="ccp-row"><button class="ccp-btn primary" id="ccp-verify">Check</button></div><p class="ccp-note" id="ccp-verifyout" role="status"></p></article>';
   $("#ccp-main").innerHTML=html;
   if($("#ccp-earn"))$("#ccp-earn").onclick=function(){currentTab=user?"dashboard":"account";renderTabs();render()};
   $$("[data-copycert]").forEach(function(b){b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.copycert).then(function(){ccToast("Certificate ID copied")})}});
   if(certs.length)loadQR(function(ok){certs.forEach(function(c,i){var el=$("#ccp-qr-"+i);if(!el)return;certSig(user.name,c).then(function(sig){var url="https://irfanmd090306.github.io/codeclimb/?verify="+encodeURIComponent(c.certId)+"&name="+encodeURIComponent(user.name)+"&level="+c.level+"&score="+c.score+"&total="+c.total+"&date="+encodeURIComponent(c.issuedAt)+"&sig="+sig;if(ok&&window.QRCode){el.innerHTML="";new window.QRCode(el,{text:url,width:132,height:132})}else el.textContent="Certificate QR link: "+url})})});
-  function verify(){var id=$("#ccp-verifyid").value.trim().toUpperCase();var out=$("#ccp-verifyout");if(!id){out.textContent="Enter a certificate ID.";return}var dd=db();var cert=dd.certificates.find(function(c){return c.certId.toUpperCase()===id});if(!cert){out.textContent="Not found in this browser's records. On the static build, this check looks at this device only and cannot confirm issuance or completion — backend registry verification is not live yet.";return}var holder=dd.users.find(function(u){return u.id===cert.userId});out.textContent="Found in this browser's records only: "+(holder?holder.name:"CodeClimb learner")+", Level "+cert.level+" ("+cert.score+"/"+cert.total+"), "+new Date(cert.issuedAt).toLocaleDateString()+". ID "+cert.certId+". A record in this browser is not proof that CodeClimb issued this certificate or that the course was completed — backend registry verification is not live yet."}
+  function verify(){var id=$("#ccp-verifyid").value.trim().toUpperCase();var out=$("#ccp-verifyout");if(!id){out.textContent="Enter a certificate ID.";return}var dd=db();var cert=dd.certificates.find(function(c){return c.certId.toUpperCase()===id});if(!cert){out.textContent="Not found in this browser's records. On the static build, this check looks at this device only and cannot confirm issuance or completion — backend registry verification is not live yet.";return}var holder=dd.users.find(function(u){return u.id===cert.userId});if(cert.revoked){out.textContent="REVOKED: certificate "+cert.certId+" was revoked by the admin on this device"+(cert.revokedAt?" on "+new Date(cert.revokedAt).toLocaleDateString():"")+". It should no longer be treated as valid. (Device-local record; backend registry verification is not live yet.)";return}out.textContent="Found in this browser's records only: "+(holder?holder.name:"CodeClimb learner")+", Level "+cert.level+" ("+cert.score+"/"+cert.total+"), "+new Date(cert.issuedAt).toLocaleDateString()+". ID "+cert.certId+". A record in this browser is not proof that CodeClimb issued this certificate or that the course was completed — backend registry verification is not live yet."}
   $("#ccp-verify").onclick=verify;
   if(certData&&certData.sig){var c={level:Number(certData.level),score:Number(certData.score),total:Number(certData.total),issuedAt:certData.date,certId:prefill};certSig(certData.name,c).then(function(sig){var out=$("#ccp-verifyout");if(sig===certData.sig)out.textContent="Checksum match only: the details in this QR link match its QR checksum — "+certData.name+", Level "+c.level+" ("+c.score+"/"+c.total+"), "+new Date(c.issuedAt).toLocaleDateString()+", ID "+prefill+". This is not proof that CodeClimb issued this certificate or that the course was completed. Backend registry verification is not live yet, so issuance/completion cannot be confirmed here.";else out.textContent="Checksum mismatch: this QR link's details do not match its QR checksum — the link may have been altered. This check cannot confirm issuance or completion; backend registry verification is not live yet."})}
   else if(prefill)verify();
@@ -2087,8 +2126,8 @@ function renderCertificates(prefill,certData){
 
 function renderAccount(){
  currentUser().then(function(user){
-  if(user){$("#ccp-main").innerHTML=hero("Account","You are logged in, "+user.name+".","Your profile, progress and certificates live in this browser on the free static build. Passwords are stored only as a salted SHA-256 hash — never plain text.")+'<article class="ccp-card"><p><strong>'+esc(user.name)+'</strong><br>'+esc(user.email)+'</p><div class="ccp-row"><button class="ccp-btn primary" id="ccp-dash">Open dashboard</button><button class="ccp-btn danger" id="ccp-out">Logout</button></div></article>';
-   $("#ccp-dash").onclick=function(){currentTab="dashboard";renderTabs();render()};$("#ccp-out").onclick=logout;return}
+  if(user){$("#ccp-main").innerHTML=hero("Account","You are logged in, "+user.name+".","Your profile, progress and certificates live in this browser on the free static build. Passwords are stored only as a salted SHA-256 hash — never plain text.")+'<article class="ccp-card"><p><strong>'+esc(user.name)+'</strong><br>'+esc(user.email)+'</p><div class="ccp-row"><button class="ccp-btn primary" id="ccp-dash">Open dashboard</button><button class="ccp-btn" id="ccp-admin">Admin panel</button><button class="ccp-btn danger" id="ccp-out">Logout</button></div></article>';
+   $("#ccp-dash").onclick=function(){currentTab="dashboard";renderTabs();render()};$("#ccp-admin").onclick=function(){currentTab="admin";renderTabs();render()};$("#ccp-out").onclick=logout;return}
   $("#ccp-main").innerHTML=hero("Account","Free profile, honest security.","Register or login to protect your dashboard and certificates on this device. Passwords are hashed with SHA-256 + salt (WebCrypto) and never stored in plain text. Guest learning stays free forever — no account wall on lessons.")
   +'<div class="ccp-grid2"><article class="ccp-card"><h3>Register</h3><form id="ccp-reg"><label class="ccp-label" for="ccp-rname">Name</label><input class="ccp-input" id="ccp-rname" required minlength="2" maxlength="60" autocomplete="name"><label class="ccp-label" for="ccp-remail">Email</label><input class="ccp-input" id="ccp-remail" type="email" required autocomplete="email"><label class="ccp-label" for="ccp-rpass">Password (6+ characters)</label><input class="ccp-input" id="ccp-rpass" type="password" required minlength="6" autocomplete="new-password"><div class="ccp-row"><button class="ccp-btn primary" type="submit">Create free profile</button></div><p class="ccp-note" id="ccp-regmsg" role="status"></p></form></article>'
   +'<article class="ccp-card"><h3>Login</h3><form id="ccp-login"><label class="ccp-label" for="ccp-lemail">Email</label><input class="ccp-input" id="ccp-lemail" type="email" required autocomplete="email"><label class="ccp-label" for="ccp-lpass">Password</label><input class="ccp-input" id="ccp-lpass" type="password" required autocomplete="current-password"><div class="ccp-row"><button class="ccp-btn primary" type="submit">Login</button></div><p class="ccp-note" id="ccp-loginmsg" role="status"></p></form>'
@@ -2108,6 +2147,7 @@ function render(){
  else if(currentTab==="practice")renderPractice();
  else if(currentTab==="certificates")renderCertificates();
  else if(currentTab==="account")renderAccount();
+ else if(currentTab==="admin")renderAdmin();
  $("#ccp").scrollTop=0;
 }
 $("#ccp-back").onclick=closePro;
@@ -2134,7 +2174,7 @@ function injectHome(){
    +'<button class="ccp-btn" data-pro="certificates">Certificates</button></div>'
    +'<h2 style="font-size:clamp(1.5rem,4vw,2rem);letter-spacing:-.03em;margin:2rem 0 0">Learning paths, beginner to advanced</h2>'
    +'<p style="color:var(--dim);line-height:1.7;margin:.4rem 0 0">Programming Fundamentals to NLP — each path has stages, notes, exercises, MCQs, assignments, interview questions and completion tracking. Telugu + English, always free.</p>'
-   +'<div class="ccp-paths">'+PATHS.map(function(path){return '<button class="ccp-path" data-pathcard="'+path.id+'"><span class="ic">'+path.icon+'</span><h3>'+esc(path.name)+'</h3><p>'+esc(path.tag)+'</p><div class="meta">'+pathPct(path.id)+'% complete · Open path →</div></button>'}).join("")+'</div>'
+   +homePathsHTML()
    +'<div class="ccp-founder"><h3>Built by a student, for students</h3><p>CodeClimb is built by <strong>Mohammad Irfan</strong>, a B.Tech AI &amp; ML student at BITS Warangal and builder of MathFriend and PrepBot. No fake student counts, no invented ratings — just 919 real topics, Telugu-first explanations, and everything free, because that is what he wished existed when he started.</p></div>';
   heroSection.insertAdjacentElement("afterend",sec);
   $$("[data-pro]",sec).forEach(function(b){b.onclick=function(){openPro(b.dataset.pro)}});
@@ -2150,17 +2190,508 @@ function injectHome(){
  var footer=document.querySelector("footer");
  if(footer&&!$("#ccp-footlinks")){
   var div=document.createElement("div");div.id="ccp-footlinks";div.style.cssText="display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1rem;font-size:.88rem;font-weight:700";
-  div.innerHTML=TABS.map(function(t){return '<button class="ccp-navlink" style="display:inline-block" data-footpro="'+t[0]+'">'+t[1]+'</button>'}).join("");
+  div.innerHTML=TABS.map(function(t){return '<button class="ccp-navlink" style="display:inline-block" data-footpro="'+t[0]+'">'+t[1]+'</button>'}).join("")+'<button class="ccp-navlink" style="display:inline-block" data-footadmin="1">Admin</button>';
   (footer.firstElementChild||footer).appendChild(div);
   $$("[data-footpro]",div).forEach(function(b){b.onclick=function(){openPro(b.dataset.footpro)}});
+  var fa=$("[data-footadmin]",div);if(fa)fa.onclick=function(){openPro("admin")};
  }
+ applySite();
 }
+
+/* ===== Admin panel: device-local management for the static build.
+   No default/hardcoded password: the admin sets one on first visit
+   (salted SHA-256 in localStorage, same scheme as student profiles).
+   This manages THIS BROWSER's data only until the Flask backend admin
+   API is deployed — it never claims to show all real students. ===== */
+var CATALOG_NAMES={"dsa": "Python DSA, Algorithms & Techniques", "level-1": "Level 1 · Python Base", "level-2": "Level 2 · Web Builder", "level-3": "Level 3 · Backend Climber", "level-4": "Level 4 · Full Stack", "level-5": "Level 5 · AI Summit", "agentic-ai": "Agentic AI & Multi-Agent Systems", "genai-llm-apps": "Generative AI & LLM Apps", "rag-vector": "RAG & Vector Databases", "mcp": "MCP — Model Context Protocol", "ai-evals": "AI Evals & Guardrails", "ai-governance": "AI Governance & Responsible AI", "coding-agents": "Coding Agents & Copilot Tools", "context-engineering": "Context Engineering & Prompt Engineering", "local-ai": "Local AI: Small Models, Ollama & Edge AI", "multimodal-voice": "Multimodal & Voice AI", "ml-foundations": "Machine Learning Foundations", "llmops": "LLMOps & Deploying AI Apps", "python": "Python track", "java": "Java track", "c": "C track", "cpp": "C++ track", "javascript": "JavaScript track", "typescript": "TypeScript track", "go": "Go track", "rust": "Rust track", "kotlin": "Kotlin track", "swift": "Swift track", "php": "PHP track", "ruby": "Ruby track", "sql": "SQL track", "r": "R track", "dart": "Dart / Flutter track", "html-css": "HTML & CSS track"};
+var CATALOG={"dsa":[["Basic","Big-O & complexity analysis::dsa-big-o | Time vs space complexity | Arrays & dynamic arrays | Strings & string building | Two pointers::dsa-two-pointers | Hash maps & sets::dsa-hashing | Stacks & queues::dsa-stack-queue | Recursion basics::dsa-recursion-backtracking | Sorting basics::dsa-sorting | Binary search::dsa-binary-search"],["Intermediate","Sliding window::dsa-sliding-window | Prefix sums & difference arrays::dsa-sliding-window | Linked lists::dsa-linked-list | Fast & slow pointers::dsa-linked-list | Monotonic stack::dsa-stack-queue | Backtracking: subsets & permutations::dsa-recursion-backtracking | Merge / quick / heap sort::dsa-sorting | Binary search variants::dsa-binary-search | Binary trees & traversals::dsa-trees-bst | BST operations::dsa-trees-bst | Heaps & Top-K::dsa-heap | BFS & DFS::dsa-graphs-bfs"],["Advanced","Dijkstra & shortest paths::dsa-dijkstra | Bellman-Ford & Floyd-Warshall::dsa-dijkstra | MST: Kruskal & Prim::dsa-dijkstra | Topological sort::dsa-dijkstra | Union-Find (DSU)::dsa-dijkstra | Dynamic programming patterns::dsa-dp | Knapsack, LCS, LIS::dsa-dp | Greedy & intervals::dsa-greedy-intervals | Bit manipulation::dsa-bit-math | Trie (prefix tree) | Segment tree & Fenwick tree | AVL & Red-Black trees | KMP & Rabin-Karp string algorithms"],["Expert","DP on trees & bitmask DP | Advanced graph algorithms (SCC, bridges, max flow) | Design problems: LRU cache | Two heaps & median stream::dsa-heap | Interview pattern recognition | Complexity comparison mastery::dsa-big-o | Competitive programming techniques | Java DSA bridge | C++ STL DSA bridge"]],"level-1":[["Basic","Variables & print::l1-variables | Data types: int, float, str, bool | Operators & expressions | Input & output | Strings & f-strings | Decisions if/elif/else::l1-conditions | Loops for & while::l1-loops | Lists | Tuples | Dictionaries | Sets | Functions"],["Intermediate","List comprehensions | File handling | Modules & pip | Error handling try/except | OOP: classes & objects | Inheritance | Lambda, map & filter | Recursion::dsa-recursion-backtracking | Sorting & searching::dsa-sorting | Python DSA foundations::dsa-big-o"],["Advanced","Decorators | Generators & iterators | Context managers | *args & **kwargs | Regular expressions | Virtual environments | Testing with pytest | Type hints | Dataclasses | Algorithms & techniques::dsa-two-pointers"],["Expert","Async / await | Multiprocessing | Memory & performance profiling | Packaging & publishing | NumPy | Pandas | APIs with FastAPI | ML libraries | LLM APIs"]],"level-2":[["Basic","HTML structure::l2-html | Semantic tags | Forms & inputs | Links, images & media | Lists & tables | CSS selectors::l2-css | Box model | Colors, fonts & spacing | JavaScript variables::l2-js | JS functions | Arrays & objects | DOM basics"],["Intermediate","Flexbox | CSS Grid | Responsive design & media queries | Transitions & animations | DOM events | Fetch API & JSON | ES6 modules | localStorage | Form validation | Accessibility (a11y) | Git & GitHub basics"],["Advanced","CSS variables & theming | Tailwind CSS | TypeScript basics | React components | State & hooks | Routing | REST API integration | Authentication UI | Performance optimization | SEO basics | Testing with Vitest/Playwright | Deployment: Vercel/Netlify"],["Expert","Next.js SSR/SSG | PWA & offline support | WebSockets realtime UI | WebAssembly | Design systems | Micro-frontends | Web security: XSS/CSRF | Core Web Vitals | AI chat UI & streaming"]],"level-3":[["Basic","How HTTP & the internet work | APIs & REST::l3-apis | JSON | Node.js basics | Express routes | SQL SELECT queries::l3-sql | Tables, rows & keys | Git workflow::l3-git | Environment variables | HTTP status codes"],["Intermediate","CRUD APIs | Middleware | Authentication with JWT | Password hashing | SQL JOINs | GROUP BY & aggregates | Database design & normalization | File uploads | Input validation | Error handling | Pagination & filtering | API testing with Postman"],["Advanced","PostgreSQL advanced | Indexes & query optimization | Transactions & ACID | Redis caching | Queues & background jobs | WebSockets | Docker | CI/CD pipelines | Rate limiting | API security (OWASP) | Logging & monitoring | Testing APIs"],["Expert","Microservices | Message brokers: Kafka/RabbitMQ | GraphQL | gRPC | Database sharding & replication | System design basics | Kubernetes | Observability & tracing | Event-driven architecture | LLMOps backends"]],"level-4":[["Basic","React components & props::l4-components | JSX | State with useState::l4-state | Events & forms | Lists & keys | Conditional rendering | Fetching data::l4-fetch | Styling in React | Project structure | npm & Vite"],["Intermediate","useEffect & data fetching | Custom hooks | React Router | Context API | Forms & validation | TypeScript with React | Next.js routing | API routes | Authentication flows | Database with Prisma | File uploads | Deployment"],["Advanced","Server components | SSR / SSG / ISR | State management: Zustand/Redux | React Query caching | Component testing | Performance & code splitting | Accessibility | Design systems | Payments integration | Realtime features | Error boundaries | Monorepos"],["Expert","Edge rendering | Micro-frontends | Advanced caching strategies | WebSockets at scale | AI streaming UI | Feature flags & A/B testing | Observability | Security hardening | Frontend system design"]],"level-5":[["Basic","How LLMs & tokens work::l5-llm | Prompt engineering | LLM APIs | Embeddings | RAG basics::l5-rag | Agents & tool use::l5-agents | Python for AI | NumPy basics | ML basics | Data preprocessing"],["Intermediate","Vector databases | Chunking strategies | LangChain | Function / tool calling | Structured output | Fine-tuning basics | AI evaluation basics | Multimodal models | Speech AI | Deploying AI apps | Cost optimization"],["Advanced","Advanced RAG: hybrid search & reranking | Multi-agent systems | MCP — Model Context Protocol | Guardrails | LLM evals | Context engineering | Local LLMs with Ollama | Quantization | LLMOps | AI governance | Transformers deep dive | Diffusion models"],["Expert","Training LLMs | RLHF / DPO alignment | Distributed training | Inference optimization: vLLM | Agent framework internals | Reading AI research papers | Multimodal fusion | Edge AI | AI safety & alignment"]],"agentic-ai":[["Basic","The agent loop::course-agents-1 | Tool calling fundamentals | Prompts for agents | LLM APIs | ReAct pattern | Agent memory basics"],["Intermediate","Plan → act → observe loops | LangGraph | CrewAI / AutoGen | Multi-agent teams | Agent memory & RAG | Human-in-the-loop approval | Error recovery & retries"],["Advanced","Guardrails & safety | Agent evaluation | MCP tools | Computer-use agents | Coding agents | Voice agents | Cost & latency optimization | Observability & tracing"],["Expert","Agent architecture research | Self-improving agents | Multi-agent coordination | Agent safety & alignment | Production agent platforms"]],"genai-llm-apps":[["Basic","Your first LLM API call::course-genai-1 | How LLMs work | Tokens & context windows | Prompt design | Chat UI basics | Streaming responses"],["Intermediate","Structured output & JSON mode | Function / tool calling | Embeddings introduction | RAG introduction | Image generation APIs | Speech APIs | Deploying AI apps | API key security"],["Advanced","Fine-tuning LLMs | AI evaluation | Caching & model routing | Multimodal apps | AI agents introduction | LLMOps | Cost optimization"],["Expert","Transformers architecture | Training LLMs | RLHF & alignment | Inference optimization | Open-source models | AI product strategy"]],"rag-vector":[["Basic","Why RAG: grounding LLMs | Chunking documents::course-rag-1 | Embeddings | Vector similarity search | Retrieval + generation pipeline | Citations"],["Intermediate","Vector databases: pgvector/Chroma/Pinecone | Metadata filtering | Hybrid search: BM25 + vector | Reranking | Query rewriting | RAG evaluation (RAGAS)"],["Advanced","Semantic chunking | GraphRAG | Multimodal RAG | Agentic RAG | Caching strategies | Vector indexes: HNSW/IVF | Security & access control"],["Expert","Retrieval research | Embedding model training | Late interaction: ColBERT | RAG system design at scale"]],"mcp":[["Basic","Tools with a standard plug::course-mcp-1 | Tools, resources & prompts | JSON-RPC basics | MCP clients"],["Intermediate","Building an MCP server (Python/TypeScript) | Tool schemas | Connecting Claude & IDEs | Auth & permissions | Testing MCP servers"],["Advanced","Remote MCP servers | OAuth for MCP | Sandboxing & security | MCP registries | Multi-server orchestration | Observability"],["Expert","Protocol specification deep dive | Transport internals | Enterprise MCP governance"]],"ai-evals":[["Basic","Test AI like software::course-evals-1 | Golden datasets | Exact-match scoring | Guardrails introduction"],["Intermediate","Rubric scoring | LLM-as-judge | Hallucination & grounding checks | Regression testing | Eval frameworks | Human evaluation"],["Advanced","Adversarial & red-team testing | Bias & fairness evals | Online evals & A/B tests | Cost–quality tradeoffs | Eval-driven development"],["Expert","Eval research | Synthetic test data generation | Benchmark design | Safety evaluations"]],"ai-governance":[["Basic","Trust is a feature::course-governance-1 | Privacy basics | Bias & fairness | Transparency & disclosure"],["Intermediate","Data protection: GDPR & India's DPDP Act | Audit logs | Risk registers | AI policies | Human oversight | Model cards"],["Advanced","Fairness metrics | Explainability (XAI) | AI regulation: EU AI Act | Incident response | Vendor & third-party risk"],["Expert","AI ethics frameworks | Governance at enterprise scale | Alignment & safety policy"]],"coding-agents":[["Basic","You are the reviewer::course-coding-agents-1 | Writing specs AI can follow | Reviewing AI-generated code | Testing AI code"],["Intermediate","Copilot / Cursor workflows | Debugging with agents | Refactoring with AI | Documentation generation | Git workflows with agents"],["Advanced","Multi-file agent tasks | Autonomous coding agents | Code evaluation | Security review of AI code | CI integration"],["Expert","Building coding agents | SWE-bench style evaluation | Program synthesis research"]],"context-engineering":[["Basic","Everything the model sees::course-context-1 | Prompt anatomy | Context windows & token budgets | Few-shot prompting"],["Intermediate","Memory: summarise & compress | Retrieval into context | Structured output | Chain-of-thought prompting | Prompt versioning & testing"],["Advanced","Context compression techniques | Long-context strategies | Dynamic context assembly | Context evaluation | Multi-agent context sharing"],["Expert","Context architecture research | Attention & positional encoding | KV-cache optimization"]],"local-ai":[["Basic","AI without the cloud::course-local-1 | Small language models (SLMs) | Ollama setup | Model sizes, RAM & speed"],["Intermediate","Quantization: GGUF & 4-bit | llama.cpp | Local RAG | Local LLM APIs | Fine-tuning small models (LoRA) | Edge deployment on phones"],["Advanced","Pruning & distillation | ONNX & TensorRT | On-device ML: LiteRT/Core ML | Privacy-first architecture | Benchmarking local models"],["Expert","Inference engine internals | Custom CUDA kernels | Model compression research"]],"multimodal-voice":[["Basic","The voice agent pipeline::course-voice-1 | Multimodal models | Vision-language basics | Speech-to-text & text-to-speech"],["Intermediate","Image understanding APIs | Document AI & OCR | Whisper speech recognition | Voice agents | Realtime APIs | Telugu voice AI"],["Advanced","Video understanding | Multimodal RAG | Latency optimization | Emotion & prosody | Dubbing & lip-sync"],["Expert","Multimodal fusion architectures | Audio generation models | Embodied AI & robotics"]],"ml-foundations":[["Basic","Python + SQL for data | Features, labels & predictions::course-ml-1 | Linear regression | Logistic regression & classification | Train/test split | Data cleaning & preprocessing"],["Intermediate","Decision trees & random forests | Gradient boosting: XGBoost/LightGBM | SVM | k-NN | Clustering: k-means | PCA & dimensionality reduction | Feature engineering | Cross-validation | Metrics: precision/recall/F1/ROC-AUC"],["Advanced","Ensemble methods | Hyperparameter tuning | Imbalanced data handling | Time series forecasting | Recommender systems | Anomaly detection | Model deployment | MLOps basics"],["Expert","Deep learning: perceptron & neural networks | CNNs for vision | RNN & LSTM sequences | Transformers architecture | GANs & diffusion models | Bayesian ML | Causal inference | ML research & papers"]],"llmops":[["Basic","Cost is a feature::course-llmops-1 | Token & cost optimization | Caching LLM answers | Logging prompts & responses"],["Intermediate","Model routing | Fallbacks & retries | Rate limiting | Observability & traces | Prompt versioning | A/B testing models"],["Advanced","vLLM inference serving | GPU scaling | Semantic caching | Evals in production | Security & PII redaction | SLOs for AI features"],["Expert","LLM infrastructure architecture | Distributed inference | Cost engineering at scale"]],"python":[["Basic","Variables & data types | Operators | Strings & f-strings | Conditions | Loops | Lists & tuples | Dictionaries & sets | Functions::lang-python-1 | Input & output"],["Intermediate","OOP: classes & objects | Inheritance & polymorphism | Modules & packages | File handling | Exceptions | Comprehensions | Lambda & functional tools | Recursion::dsa-recursion-backtracking | Data work with lists::lang-python-2 | Virtualenv & pip"],["Advanced","Decorators | Generators & iterators | Context managers | Type hints | Dataclasses | Regular expressions | Testing with pytest | Async / await | DSA in Python::dsa-big-o | Algorithms & techniques::dsa-two-pointers"],["Expert","NumPy | Pandas | Matplotlib | scikit-learn | PyTorch / TensorFlow | FastAPI / Django | Packaging & publishing | Performance profiling | LLM APIs & LangChain | ML/AI projects"]],"java":[["Basic","Java basics: class & main::lang-java-1 | Data types & variables | Operators | Conditions & loops | Arrays | Strings | Methods"],["Intermediate","OOP: objects::lang-java-2 | Inheritance | Interfaces & abstract classes | Encapsulation | Collections: ArrayList & HashMap | Exceptions | Generics | File I/O"],["Advanced","Streams & lambdas | Multithreading & concurrency | JVM internals & garbage collection | JDBC & databases | Design patterns | DSA in Java::dsa-big-o | Algorithms & techniques::dsa-binary-search | Unit testing with JUnit"],["Expert","Spring Boot | Microservices | Android development | Performance tuning | ML with DJL | LLM API clients | System design"]],"c":[["Basic","C basics: printf & types::lang-c-1 | Data types | Operators | Conditions & loops | Functions | Arrays | Strings"],["Intermediate","Pointers::lang-c-2 | Pointer arithmetic | Structs & unions | Dynamic memory: malloc/free | File handling | Preprocessor & macros | Recursion"],["Advanced","Data structures in C: linked list/stack/queue/tree | DSA in C::dsa-linked-list | Bit manipulation::dsa-bit-math | System calls | Processes & threads | Socket programming | Makefiles & gdb debugging"],["Expert","Operating system concepts | Embedded C | Compiler basics | Memory optimization | Writing fast ML kernels | Linux kernel basics"]],"cpp":[["Basic","C++ basics: cout & vector::lang-cpp-1 | Data types | Conditions & loops | Functions | Arrays & vectors | Strings"],["Intermediate","OOP: classes & objects | Inheritance & polymorphism | STL containers: vector/map/set::lang-cpp-2 | STL algorithms: sort & search | References & pointers | Templates basics | Exception handling"],["Advanced","Smart pointers | Move semantics & RAII | Advanced templates | Multithreading | DSA in C++::dsa-big-o | Competitive programming techniques::dsa-dp | Design patterns"],["Expert","Game engines | High-performance systems | CUDA programming | PyTorch internals | Compiler optimization | Low-latency systems"]],"javascript":[["Basic","Variables: let & const | Data types | Operators | Conditions & loops | Functions | Arrays & map::lang-js-1 | Objects | Strings & template literals"],["Intermediate","DOM manipulation | Events | Fetch & APIs | Promises & async/await::lang-js-2 | ES6+: destructuring & spread | Modules | Classes | Error handling | localStorage"],["Advanced","Closures & scope | Event loop & concurrency | Prototypes | Design patterns | Node.js backend | React / Next.js | Testing: Jest/Vitest | Performance optimization | TypeScript bridge"],["Expert","Advanced async patterns | WebSockets | PWAs | WebAssembly | AI in browser: TensorFlow.js | LLM app frontends | Frontend system design"]],"typescript":[["Basic","Types & annotations::lang-ts-1 | Interfaces | Type aliases | Typed functions | Arrays & tuples | Enums"],["Intermediate","Union & intersection types::lang-ts-2 | Generics | Utility types: Partial/Pick/Record | Type guards | Classes | Modules | Strict mode"],["Advanced","Advanced generics | Conditional types | Mapped types | Decorators | React with TypeScript | Node APIs with TypeScript | Monorepos | Testing"],["Expert","TypeScript compiler API | Type-level programming | Large-scale architecture | Typed AI SDKs & agents"]],"go":[["Basic","Go basics::lang-go-1 | Variables & types | Functions | Slices & maps | Structs | Loops & conditions"],["Intermediate","Interfaces | Error handling | Goroutines & channels::lang-go-2 | Packages & modules | HTTP server | JSON handling | File I/O"],["Advanced","Concurrency patterns | Context & cancellation | Testing & benchmarking | Profiling with pprof | gRPC | Databases | DSA in Go::dsa-graphs-bfs"],["Expert","Cloud-native services | Kubernetes operators | Distributed systems | AI infrastructure services | Performance engineering"]],"rust":[["Basic","Rust basics & ownership::lang-rust-1 | Borrowing::lang-rust-2 | Data types | Functions | Control flow"],["Intermediate","Structs & enums | Pattern matching | Traits | Generics | Result & Option error handling | Collections: Vec & HashMap | Lifetimes"],["Advanced","Smart pointers: Box/Rc/Arc | Concurrency & threads | Async/await with Tokio | Macros | Unsafe Rust | FFI | DSA in Rust::dsa-big-o"],["Expert","WebAssembly | Systems programming | Inference engines | Tokenizers | Embedded Rust | Compiler internals"]],"kotlin":[["Basic","Kotlin basics & null safety::lang-kotlin-1 | val & var | Functions & collections::lang-kotlin-2 | Classes & data classes"],["Intermediate","Coroutines | Flows | Sealed classes | Extension functions | Generics | Android basics | Jetpack Compose introduction"],["Advanced","Advanced Compose UI | MVVM architecture | Room database | Networking with Retrofit | Testing | DSA in Kotlin::dsa-big-o"],["Expert","Kotlin Multiplatform (KMP) | On-device AI: ML Kit/LiteRT | Performance optimization | Large Android architecture"]],"swift":[["Basic","Swift basics & optionals::lang-swift-1 | let & var | Functions | Collections | Structs vs classes"],["Intermediate","Protocols | Enums with associated values | Closures | Error handling | SwiftUI basics::lang-swift-2 | Generics"],["Advanced","Advanced SwiftUI | Combine & async/await concurrency | Core Data | Networking | MVVM architecture | Testing with XCTest | DSA in Swift::dsa-big-o"],["Expert","Core ML on-device AI | ARKit | Performance & Instruments | Large iOS architecture"]],"php":[["Basic","PHP basics::lang-php-1 | Data types | Conditions & loops | Functions | Arrays | Forms & superglobals"],["Intermediate","OOP in PHP | PDO & databases safely::lang-php-2 | Sessions & cookies | File handling | Composer | Security: XSS & SQL injection"],["Advanced","Laravel framework | REST APIs | Authentication | Caching | Queues & jobs | Testing with PHPUnit | DSA in PHP::dsa-hashing"],["Expert","WordPress development | Microservices | Performance optimization | AI chatbots in Laravel | DevOps & deployment"]],"ruby":[["Basic","Ruby basics::lang-ruby-1 | Variables & types | Methods | Blocks & collections::lang-ruby-2 | Hashes & symbols"],["Intermediate","Classes & modules | Gems & Bundler | File handling | Exceptions | Testing with RSpec | Metaprogramming basics"],["Advanced","Rails MVC | ActiveRecord | REST APIs | Background jobs: Sidekiq | Authentication | Caching | DSA in Ruby::dsa-sorting"],["Expert","Rails at scale | Microservices | Performance profiling | AI apps in Rails | Open-source gem authoring"]],"sql":[["Basic","SELECT & WHERE::lang-sql-1 | ORDER BY & LIMIT | INSERT, UPDATE, DELETE | Data types | Primary & foreign keys"],["Intermediate","JOINs: inner/left/right::lang-sql-2 | GROUP BY & aggregates | HAVING | Subqueries | CASE expressions | String & date functions | Views"],["Advanced","Window functions: ROW_NUMBER/RANK | CTEs | Indexes & query plans | Transactions & ACID | Normalization | Stored procedures | Query optimization"],["Expert","Database design at scale | Partitioning & sharding | Replication | pgvector vector search | Analytics engineering | Feature stores for ML"]],"r":[["Basic","R vectors & data frames::lang-r-1 | Data types | Subsetting & indexing | Functions | Plots & summaries::lang-r-2"],["Intermediate","dplyr & tidyverse | ggplot2 visualization | Statistics basics | Hypothesis testing | Linear regression"],["Advanced","Modelling with tidymodels | Time series | Shiny apps | Reporting: R Markdown/Quarto | Package development"],["Expert","Statistical learning | Bayesian analysis | ML pipelines | Reproducible research"]],"dart":[["Basic","Dart basics::lang-dart-1 | Data types | Functions | Collections | Classes & objects"],["Intermediate","Null safety | Async: Future & Stream | Flutter widgets::lang-dart-2 | Layouts | Navigation | State management basics"],["Advanced","Provider / Riverpod / Bloc | API integration | Firebase | Animations | Testing | DSA in Dart::dsa-big-o"],["Expert","Flutter performance | Platform channels | On-device AI | Publishing apps | Large app architecture"]],"html-css":[["Basic","Semantic HTML::lang-html-1 | Forms & inputs | Links, images & media | CSS selectors | Box model | Colors & fonts | Flexbox layouts::lang-css-1"],["Intermediate","CSS Grid | Responsive design | Transitions & transforms | Positioning | CSS variables | Accessibility"],["Advanced","Animations & keyframes | Tailwind CSS | Sass | Design systems | Dark mode | Performance & critical CSS | SEO & meta tags"],["Expert","Container queries & modern layouts | CSS architecture (BEM) | Canvas & WebGL visuals | Design engineering"]]};
+var COURSE_GROUPS=[["Levels (Python to AI)",["level-1","level-2","level-3","level-4","level-5"]],["Trending AI courses",["agentic-ai","genai-llm-apps","rag-vector","mcp","ai-evals","ai-governance","coding-agents","context-engineering","local-ai","multimodal-voice","ml-foundations","llmops"]],["Programming languages",["python","java","c","cpp","javascript","typescript","go","rust","kotlin","swift","php","ruby","sql","r","dart","html-css"]],["DSA flagship",["dsa"]]];
+function catalogTopics(id){var out=[];(CATALOG[id]||[]).forEach(function(seg){seg[1].split(" | ").forEach(function(t){var p=t.split("::");out.push({title:p[0].trim(),seg:seg[0],lessonId:p[1]?p[1].trim():""})})});return out}
+var LESSON_COURSE={};Object.keys(CATALOG).forEach(function(id){catalogTopics(id).forEach(function(t){if(t.lessonId)LESSON_COURSE[t.lessonId]=id})});
+function courseOfLesson(id){id=String(id||"");if(id.indexOf("daily-")===0)return "daily";var ci=id.indexOf(":");if(ci>0&&CATALOG[id.slice(0,ci)])return id.slice(0,ci);if(/^l[1-5]-/.test(id))return "level-"+id.charAt(1);if(LESSON_COURSE[id])return LESSON_COURSE[id];if(id.indexOf("dsa-")===0)return "dsa";return "other"}
+
+function site(){var s=readJSON("cc-site-v1",{});s.announcement=s.announcement||"";s.maintenance=!!s.maintenance;s.maintenanceBlock=!!s.maintenanceBlock;s.featured=s.featured||[];s.hidden=s.hidden||[];s.siteName=s.siteName||"CodeClimb";s.tagline=s.tagline||"Climb from Zero to AI Engineer";s.customChallenge=s.customChallenge||"";return s}
+function saveSite(s){writeJSON("cc-site-v1",s);applySite()}
+var lastHomeSig=null,origTitle=document.title;
+function homeSig(s){return JSON.stringify([s.featured,s.hidden])}
+function homePathsHTML(){var s=site();var list=PATHS.filter(function(p){return s.hidden.indexOf(p.id)<0});list.sort(function(a,b){return (s.featured.indexOf(b.id)>-1?1:0)-(s.featured.indexOf(a.id)>-1?1:0)});if(!list.length)return '<p style="color:var(--dim);line-height:1.7;margin-top:1rem">Learning-path cards are currently hidden by the admin. Lessons remain free and open from the menu above.</p>';return '<div class="ccp-paths">'+list.map(function(path){var feat=s.featured.indexOf(path.id)>-1;return '<button class="ccp-path" data-pathcard="'+path.id+'"><span class="ic">'+path.icon+'</span>'+(feat?' <span class="ccp-pill on">★ Featured</span>':"")+'<h3>'+esc(path.name)+'</h3><p>'+esc(path.tag)+'</p><div class="meta">'+pathPct(path.id)+'% complete · Open path →</div></button>'}).join("")+'</div>'}
+function customChallengeHTML(){var s=site();if(!s.customChallenge)return "";return '<p style="margin-top:.8rem"><span class="ccp-pill on">Admin challenge of the day</span></p><p>'+esc(s.customChallenge)+'</p>'}
+function applySite(){
+ var s=site();
+ /* homepage path cards: rebuild injected section when featured/hidden change */
+ var sig=homeSig(s);
+ if(lastHomeSig!==null&&sig!==lastHomeSig){var home=$("#ccp-home");if(home)home.remove()}
+ lastHomeSig=sig;
+ /* announcement banner on the homepage */
+ var main=document.querySelector("#root main");var h1=main?main.querySelector("h1"):null;
+ var onHome=!!(h1&&h1.textContent.indexOf("Climb from Zero to AI Engineer")>-1);
+ var ann=$("#ccp-announce");
+ var dismissed=false;try{dismissed=sessionStorage.getItem("cc-ann-dismissed")===s.announcement}catch(e){}
+ if(onHome&&s.announcement&&!dismissed){
+  if(!ann){ann=document.createElement("div");ann.id="ccp-announce";ann.setAttribute("role","status");var heroSec=h1.closest("section");if(heroSec&&heroSec.parentNode)heroSec.parentNode.insertBefore(ann,heroSec)}
+  var want='<p>📣 '+esc(s.announcement)+'</p><button type="button" class="ccp-btn ghost" id="ccp-ann-x" aria-label="Dismiss announcement">✕</button>';
+  if(ann.innerHTML!==want){ann.innerHTML=want;var x=$("#ccp-ann-x");if(x)x.onclick=function(){try{sessionStorage.setItem("cc-ann-dismissed",site().announcement)}catch(e){}ann.remove()}}
+ }else if(ann){ann.remove()}
+ /* maintenance banner / block overlay (body-level, safe from app re-renders) */
+ var bar=$("#cca-maintbar"),block=$("#cca-maintblock");
+ if(s.maintenance&&s.maintenanceBlock){
+  if(bar)bar.remove();
+  if(!block){block=document.createElement("div");block.id="cca-maintblock";document.body.appendChild(block)}
+  block.className=themeClass();
+  var bw='<div class="box"><div class="ccp-kicker">Maintenance</div><h2>'+esc(s.siteName)+' is taking a short break</h2><p>Learning is paused by the admin for maintenance. Your progress on this device is safe. Please check back soon — everything stays 100% free.</p><div class="ccp-row" style="justify-content:center"><button type="button" class="ccp-btn" id="cca-maint-admin">Admin login</button></div></div>';
+  if(block.innerHTML!==bw){block.innerHTML=bw;var ab=$("#cca-maint-admin");if(ab)ab.onclick=function(){openPro("admin")}}
+ }else{
+  if(block)block.remove();
+  if(s.maintenance){
+   if(!bar){bar=document.createElement("div");bar.id="cca-maintbar";bar.setAttribute("role","status");document.body.appendChild(bar)}
+   bar.className=themeClass();
+   var mw='<span>🛠️ Maintenance mode: '+esc(s.siteName)+' may be updated shortly. Learning stays open for now.</span><button type="button" class="ccp-btn" id="cca-maint-admin2">Admin</button>';
+   if(bar.innerHTML!==mw){bar.innerHTML=mw;var ab2=$("#cca-maint-admin2");if(ab2)ab2.onclick=function(){openPro("admin")}}
+  }else if(bar){bar.remove()}
+ }
+ /* site name / tagline display */
+ var logo=$(".ccp-logo");
+ if(logo){var lw=s.siteName==="CodeClimb"?'Code<em>Climb</em> Pro':esc(s.siteName)+' <em>Pro</em>';if(logo.innerHTML!==lw)logo.innerHTML=lw}
+ var wantTitle=(s.siteName==="CodeClimb"&&s.tagline==="Climb from Zero to AI Engineer")?origTitle:(s.siteName+" — "+s.tagline+" | 100% Free");
+ if(document.title!==wantTitle)document.title=wantTitle;
+}
+
+/* ----- admin auth ----- */
+function adminCred(){var c=readJSON("cc-admin-v1",null);return c&&c.salt&&c.hash?c:null}
+function adminTimeoutMs(){var c=adminCred();var m=c&&c.timeoutMin?Number(c.timeoutMin):15;return Math.max(1,m)*60000}
+function adminAuthed(){try{var exp=Number(sessionStorage.getItem("cc-admin-session")||0);return exp>Date.now()}catch(e){return false}}
+function adminTouch(){try{sessionStorage.setItem("cc-admin-session",String(Date.now()+adminTimeoutMs()))}catch(e){}}
+function adminLogout(msg){try{sessionStorage.removeItem("cc-admin-session")}catch(e){}adminFlash=msg||"Logged out of admin.";if(currentTab==="admin")renderAdmin()}
+var adminSection="overview",adminFlash="",adminAttempts=0,adminLockUntil=0,adminTimer=null;
+function adminScopeHTML(){return '<div class="cca-scope"><strong>Device-local admin.</strong> This panel sees and manages data stored in <strong>this browser on this device</strong> only — profiles, progress, doubts and certificates saved here. It does not show all real students across devices. When the Flask backend is deployed, its admin API becomes the production path for managing every student.</div>'}
+function renderAdmin(){
+ var cred=adminCred();
+ if(!cred){renderAdminSetup();return}
+ if(!adminAuthed()){renderAdminLogin();return}
+ adminTouch();
+ if(!adminTimer){adminTimer=setInterval(function(){if(currentTab==="admin"&&$("#ccp").className.indexOf("open")>-1&&!adminAuthed()){adminFlash="Admin session timed out. Login again to continue.";renderAdmin()}},30000)}
+ var secs=[["overview","Overview"],["students","Students"],["content","Content"],["inbox","Doubts & Feedback"],["certificates","Certificates"],["practice","Practice"],["data","Data Tools"],["settings","Settings"]];
+ $("#ccp-main").innerHTML=hero("Admin panel","CodeClimb control room",site().siteName+" · "+site().tagline+" — manage this device's learning data, homepage and settings.")
+  +adminScopeHTML()
+  +(adminFlash?'<p class="ccp-note" role="status" style="margin-top:.8rem"><strong>'+esc(adminFlash)+'</strong></p>':"")
+  +'<nav class="cca-subnav" aria-label="Admin sections">'+secs.map(function(t){return '<button type="button" class="ccp-tab" data-adminsec="'+t[0]+'" aria-selected="'+(adminSection===t[0])+'">'+t[1]+'</button>'}).join("")
+  +'<button type="button" class="ccp-tab" id="cca-logout" style="color:var(--danger)">Logout</button></nav>'
+  +'<div id="cca-body"></div>';
+ adminFlash="";
+ $$("[data-adminsec]").forEach(function(b){b.onclick=function(){adminSection=b.dataset.adminsec;renderAdmin()}});
+ $("#cca-logout").onclick=function(){adminLogout()};
+ renderAdminSection();
+}
+function renderAdminSection(){
+ if(adminSection==="overview")adminOverview();
+ else if(adminSection==="students")adminStudents();
+ else if(adminSection==="content")adminContent();
+ else if(adminSection==="inbox")adminInbox();
+ else if(adminSection==="certificates")adminCertificates();
+ else if(adminSection==="practice")adminPractice();
+ else if(adminSection==="data")adminData();
+ else if(adminSection==="settings")adminSettings();
+}
+function renderAdminSetup(){
+ $("#ccp-main").innerHTML=hero("Admin panel","Set your admin password","First visit: create the admin password for this device. There is no default password. It is stored only as a salted SHA-256 hash in this browser — never plain text, never sent anywhere.")
+ +adminScopeHTML()
+ +'<article class="ccp-card" style="margin-top:1rem;max-width:34rem"><h3>Set admin password</h3><form id="cca-setup">'
+ +'<label class="ccp-label" for="cca-newpass">Admin password (8+ characters)</label><input class="ccp-input" id="cca-newpass" type="password" required minlength="8" autocomplete="new-password">'
+ +'<label class="ccp-label" for="cca-newpass2">Confirm password</label><input class="ccp-input" id="cca-newpass2" type="password" required minlength="8" autocomplete="new-password">'
+ +'<div class="ccp-row"><button class="ccp-btn primary" type="submit">Set password & open admin</button></div>'
+ +'<p class="ccp-note" id="cca-setupmsg" role="status"></p></form>'
+ +'<p class="ccp-note">Tip: bookmark this page with <strong>?admin=1</strong> added to the address for a direct admin link. Keep this device locked — anyone with this browser can see its local data.</p></article>';
+ $("#cca-setup").onsubmit=function(e){e.preventDefault();var p1=$("#cca-newpass").value,p2=$("#cca-newpass2").value;
+  if(p1.length<8){$("#cca-setupmsg").textContent="Password needs at least 8 characters.";return}
+  if(p1!==p2){$("#cca-setupmsg").textContent="Passwords do not match. Type the same password twice.";return}
+  var salt=rand(16);sha(salt+":"+p1).then(function(hash){writeJSON("cc-admin-v1",{salt:salt,hash:hash,createdAt:new Date().toISOString(),timeoutMin:15});adminTouch();adminFlash="Admin password set ✓ Welcome to your control room.";renderAdmin()})};
+}
+function renderAdminLogin(){
+ $("#ccp-main").innerHTML=hero("Admin panel","Admin login","Enter the admin password set on this device. Sessions time out automatically after inactivity.")
+ +adminScopeHTML()
+ +(adminFlash?'<p class="ccp-note" role="status" style="margin-top:.8rem"><strong>'+esc(adminFlash)+'</strong></p>':"")
+ +'<article class="ccp-card" style="margin-top:1rem;max-width:34rem"><h3>Login</h3><form id="cca-login">'
+ +'<label class="ccp-label" for="cca-pass">Admin password</label><input class="ccp-input" id="cca-pass" type="password" required autocomplete="current-password">'
+ +'<div class="ccp-row"><button class="ccp-btn primary" type="submit">Open admin panel</button></div>'
+ +'<p class="ccp-note" id="cca-loginmsg" role="status"></p></form>'
+ +'<p class="ccp-note" style="margin-top:1rem"><strong>Forgot the admin password?</strong> There is no recovery on the static build — no email server exists to verify you, so no reset is offered (a reset anyone could use would let anyone take over this panel). If it is truly lost, clearing this site\'s browser data removes the admin password together with all device data. Verified email recovery arrives with the backend.</p></article>';
+ adminFlash="";
+ $("#cca-login").onsubmit=function(e){e.preventDefault();
+  if(Date.now()<adminLockUntil){$("#cca-loginmsg").textContent="Too many wrong attempts. Wait "+Math.ceil((adminLockUntil-Date.now())/1000)+" seconds and try again.";return}
+  var pass=$("#cca-pass").value,cred=adminCred();if(!cred){renderAdmin();return}
+  sha(cred.salt+":"+pass).then(function(hash){
+   if(hash!==cred.hash){adminAttempts++;if(adminAttempts>=5){adminLockUntil=Date.now()+30000;adminAttempts=0;$("#cca-loginmsg").textContent="Wrong password. Too many attempts — locked for 30 seconds."}else{$("#cca-loginmsg").textContent="Wrong password. Try again."}return}
+   adminAttempts=0;adminTouch();adminFlash="Welcome back, admin ✓";renderAdmin()})};
+
+}
+document.addEventListener("click",function(e){if(currentTab==="admin"&&adminAuthed()&&e.target.closest&&e.target.closest("#ccp"))adminTouch()});
+document.addEventListener("keydown",function(){if(currentTab==="admin"&&adminAuthed())adminTouch()});
+
+/* ----- shared stats ----- */
+function profileStats(u,d){
+ var lessons=d.completions.filter(function(c){return c.userId===u.id});
+ var tests=d.tests.filter(function(t){return t.userId===u.id});
+ var passedLevels={};tests.forEach(function(t){if(t.passed)passedLevels[t.level]=1});
+ var passed=Object.keys(passedLevels).length;
+ var certs=d.certificates.filter(function(c){return c.userId===u.id});
+ var days=d.activityDays.filter(function(a){return a.userId===u.id}).map(function(a){return a.day});
+ var assessments=d.assessments.filter(function(a){return a.userId===u.id});
+ var doubts=d.doubts.filter(function(x){return x.userId===u.id});
+ return {id:u.id,name:u.name,email:u.email,lessons:lessons.length,lessonIds:lessons.map(function(c){return c.lessonId}),
+  tests:tests,passed:passed,certs:certs,days:days,streak:streak(days),
+  lastActive:days.length?days.slice().sort().pop():"—",assessments:assessments,doubts:doubts,
+  xp:lessons.length*50+passed*150+(assessments.length?30:0)};
+}
+function guestStats(){
+ var g=guest();var tests=Object.keys(g.tests||{}).map(function(k){return {level:Number(k),score:g.tests[k].score,total:g.tests[k].total,passed:!!g.tests[k].passed}});
+ var passed=tests.filter(function(t){return t.passed}).length;
+ var days=g.days||[];
+ return {id:"guest",name:"Guest learner",email:"No account (this browser)",lessons:(g.completed||[]).length,lessonIds:g.completed||[],
+  tests:tests,passed:passed,certs:[],days:days,streak:streak(days),
+  lastActive:days.length?days.slice().sort().pop():"—",assessments:g.assessment?[g.assessment]:[],doubts:[],
+  xp:(g.completed||[]).length*50+passed*150+(g.assessment?30:0),
+  hasData:(g.completed||[]).length>0||!!g.assessment||tests.length>0};
+}
+function allProfiles(){var d=db();var list=d.users.map(function(u){return profileStats(u,d)});var g=guestStats();if(g.hasData)list.push(g);return list}
+function downloadFile(name,text,type){var blob=new Blob([text],{type:type||"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'}
+function fmtDate(v){if(!v)return "—";var d=new Date(v);return isNaN(d)?String(v):d.toLocaleDateString()}
+
+/* ----- 1. Overview ----- */
+function adminOverview(){
+ var d=db(),profiles=allProfiles(),p=pro();
+ var lessons=profiles.reduce(function(n,x){return n+x.lessons},0);
+ var xp=profiles.reduce(function(n,x){return n+x.xp},0);
+ var bestStreak=profiles.reduce(function(n,x){return Math.max(n,x.streak)},0);
+ var today=new Date();function dayKey(dt){return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0")}
+ var activeToday=profiles.filter(function(x){return x.days.indexOf(dayKey(today))>-1}).length;
+ var dailyDone=readJSON("cc-daily",[]).length;
+ var openDoubts=d.doubts.filter(function(x){return !x.resolved}).length;
+ var openReports=(d.reports||[]).filter(function(x){return !x.resolved}).length;
+ var stats=[
+  [profiles.length,"profiles on this device"],[lessons,"lessons completed"],[xp,"total XP earned"],
+  [bestStreak+" day"+(bestStreak===1?"":"s"),"best current streak"],[activeToday,"profiles active today"],
+  [d.certificates.length,"certificates issued"],[d.doubts.length,"doubts asked ("+openDoubts+" open)"],
+  [(d.reports||[]).length,"translation reports ("+openReports+" open)"],
+  [d.assessments.length+(guest().assessment?1:0),"assessment attempts"],[dailyDone,"daily challenges done"]];
+ var html='<div class="cca-stats">'+stats.map(function(s){return '<div class="cca-stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>'}).join("")+'</div>';
+ /* lessons by course */
+ var buckets={};profiles.forEach(function(x){x.lessonIds.forEach(function(id){var c=courseOfLesson(id);buckets[c]=(buckets[c]||0)+1})});
+ var rows=Object.keys(buckets).map(function(k){return [k==="daily"?"Daily challenges":k==="other"?"Other topics":(CATALOG_NAMES[k]||k),buckets[k]]}).sort(function(a,b){return b[1]-a[1]});
+ html+='<div class="ccp-grid2"><article class="ccp-card"><h3>Lessons completed by course</h3>';
+ if(rows.length){var max=rows[0][1];html+=rows.map(function(r){return '<div class="cca-barrow"><span class="nm">'+esc(r[0])+'</span><span class="cca-track"><i style="width:'+Math.max(4,Math.round(r[1]/max*100))+'%"></i></span><span class="vl">'+r[1]+'</span></div>'}).join("")}
+ else html+='<p>No lessons completed on this device yet. Complete Lesson 1 as a guest or student and it will appear here with real numbers.</p>';
+ html+='</article>';
+ /* activity last 7 days: active profile-days */
+ var days7=[];for(var i=6;i>=0;i--){var dt=new Date(today);dt.setDate(today.getDate()-i);var key=dayKey(dt);
+  var count=profiles.filter(function(x){return x.days.indexOf(key)>-1}).length;
+  days7.push({label:dt.toLocaleDateString(undefined,{weekday:"short"}),count:count})}
+ var max7=Math.max(1,Math.max.apply(null,days7.map(function(x){return x.count})));
+ html+='<article class="ccp-card"><h3>Activity — last 7 days</h3><p class="ccp-note">Profiles active on this device per day.</p><div class="cca-days" role="img" aria-label="Active profiles per day for the last 7 days: '+days7.map(function(x){return x.label+" "+x.count}).join(", ")+'">'
+  +days7.map(function(x){return '<div class="cca-day"><b>'+x.count+'</b><i style="height:'+Math.max(3,Math.round(x.count/max7*70))+'px"></i><span>'+esc(x.label)+'</span></div>'}).join("")+'</div>'
+  +'<p class="ccp-note" style="margin-top:.8rem">Practice on this device: '+p.solved.length+' DSA problem(s) solved · '+p.scores.length+' MCQ test attempt(s) · '+readJSON("cc-boss",[]).length+' boss project(s) · '+readJSON("cc-interview",[]).length+' interview prep item(s).</p></article></div>';
+ if(p.activity.length)html+='<article class="ccp-card" style="margin-top:1rem"><h3>Recent activity on this device</h3><ul>'+p.activity.slice(0,8).map(function(a){return '<li>'+esc(a.text)+' <span class="ccp-note">('+esc(fmtDate(a.at))+')</span></li>'}).join("")+'</ul></article>';
+ $("#cca-body").innerHTML=html;
+}
+
+/* ----- 2. Students ----- */
+function adminStudents(){
+ var profiles=allProfiles();
+ $("#cca-body").innerHTML='<article class="ccp-card"><h3>Students on this device ('+profiles.length+')</h3>'
+  +'<p class="ccp-note">Registered profiles plus the guest learner, from this browser only. Cross-device student management arrives with the backend admin API.</p>'
+  +'<label class="ccp-label" for="cca-stsearch">Search by name or email</label><input class="ccp-input" id="cca-stsearch" type="search" placeholder="e.g. irfan">'
+  +'<div class="ccp-row"><button class="ccp-btn primary" id="cca-stcsv">Export students CSV</button></div></article>'
+  +'<div class="cca-list" id="cca-stlist"></div>';
+ function renderList(q){
+  q=(q||"").trim().toLowerCase();
+  var list=profiles.filter(function(x){return !q||x.name.toLowerCase().indexOf(q)>-1||x.email.toLowerCase().indexOf(q)>-1});
+  $("#cca-stlist").innerHTML=list.length?list.map(function(x){
+   return '<article class="ccp-card"><h3>'+esc(x.name)+(x.id==="guest"?' <span class="ccp-pill">Guest</span>':"")+'</h3><p>'+esc(x.email)+'</p>'
+   +'<div class="cca-fields">'
+   +'<div class="cca-field"><span>XP</span><b>'+x.xp+'</b></div>'
+   +'<div class="cca-field"><span>Lessons</span><b>'+x.lessons+'</b></div>'
+   +'<div class="cca-field"><span>Streak</span><b>🔥 '+x.streak+' day(s)</b></div>'
+   +'<div class="cca-field"><span>Tests passed</span><b>'+x.passed+'</b></div>'
+   +'<div class="cca-field"><span>Certificates</span><b>'+x.certs.length+'</b></div>'
+   +'<div class="cca-field"><span>Last active</span><b>'+esc(x.lastActive)+'</b></div></div>'
+   +'<details class="cca-details"><summary>View detail</summary>'
+   +'<p><strong>Level tests:</strong> '+(x.tests.length?x.tests.map(function(t){return "Level "+t.level+" "+t.score+"/"+t.total+(t.passed?" ✓":" ✗")}).join(" · "):"none yet")+'</p>'
+   +'<p><strong>Assessments:</strong> '+(x.assessments.length?x.assessments.map(function(a){return a.score+"/"+a.total+" → Level "+a.recommendedLevel}).join(" · "):"none yet")+'</p>'
+   +'<p><strong>Certificates:</strong> '+(x.certs.length?x.certs.map(function(c){return esc(c.certId)+" (Level "+c.level+(c.revoked?", revoked":"")+")"}).join(" · "):"none yet")+'</p>'
+   +'<p><strong>Doubts asked:</strong> '+x.doubts.length+'</p>'
+   +'<p><strong>Active days:</strong> '+x.days.length+(x.days.length?" (latest "+esc(x.lastActive)+")":"")+'</p>'
+   +'<p><strong>Completed lessons ('+x.lessons+'):</strong> '+(x.lessonIds.length?esc(x.lessonIds.slice(0,60).join(", "))+(x.lessonIds.length>60?" … and "+(x.lessonIds.length-60)+" more":""):"none yet")+'</p>'
+   +'</details></article>'}).join("")
+  :'<article class="ccp-card"><p>'+(profiles.length?"No student matches that search on this device.":"No profiles on this device yet. Register a free profile or complete a lesson as a guest, then check here.")+'</p></article>';
+ }
+ renderList("");
+ $("#cca-stsearch").oninput=function(){renderList(this.value)};
+ $("#cca-stcsv").onclick=function(){
+  var lines=[["Name","Email","XP","Lessons completed","Streak days","Tests passed","Certificates","Assessments","Doubts","Last active"].map(csvCell).join(",")];
+  profiles.forEach(function(x){lines.push([x.name,x.email,x.xp,x.lessons,x.streak,x.passed,x.certs.length,x.assessments.length,x.doubts.length,x.lastActive].map(csvCell).join(","))});
+  downloadFile("codeclimb-students-this-device.csv",lines.join("\n"),"text/csv");ccToast("Students CSV downloaded ("+profiles.length+" rows)")};
+}
+
+/* ----- 3. Content manager ----- */
+function adminContent(){
+ var s=site();
+ var totalTopics=Object.keys(CATALOG).reduce(function(n,id){return n+catalogTopics(id).length},0);
+ var html='<article class="ccp-card"><h3>Homepage announcement</h3>'
+  +'<p class="ccp-note">Shown as a banner at the top of the homepage on this device. Leave empty to hide it.</p>'
+  +'<label class="ccp-label" for="cca-ann">Announcement text</label><textarea class="ccp-area" id="cca-ann" maxlength="300" placeholder="e.g. New: Agentic AI course updated — start free today!">'+esc(s.announcement)+'</textarea>'
+  +'<div class="ccp-row"><button class="ccp-btn primary" id="cca-annsave">Save announcement</button><button class="ccp-btn" id="cca-annclear">Clear</button><button class="ccp-btn" id="cca-annview">View homepage</button></div>'
+  +'<p class="ccp-note" id="cca-annmsg" role="status"></p></article>';
+ html+='<article class="ccp-card" style="margin-top:1rem"><h3>Homepage learning-path cards</h3>'
+  +'<p class="ccp-note">Feature a path to pin it first with a ★ badge, or hide its card from the homepage. Lessons themselves always stay free and reachable from the menu — hiding only removes the homepage card on this device.</p>'
+  +'<div class="cca-list">'+PATHS.map(function(path){
+     var feat=s.featured.indexOf(path.id)>-1,hid=s.hidden.indexOf(path.id)>-1;
+     return '<div class="ccp-stage" style="margin-top:0"><h4>'+path.icon+' '+esc(path.name)+(feat?' <span class="ccp-pill on">★ Featured</span>':"")+(hid?' <span class="ccp-pill">Hidden from homepage</span>':"")+'</h4><p class="ccp-note">'+esc(path.tag)+' · '+pathPct(path.id)+'% complete on this device</p>'
+     +'<div class="ccp-row"><button class="ccp-btn cca-toggle" data-feat="'+path.id+'" aria-pressed="'+feat+'">'+(feat?"★ Featured":"☆ Feature")+'</button>'
+     +'<button class="ccp-btn cca-toggle" data-hide="'+path.id+'" aria-pressed="'+hid+'">'+(hid?"Show on homepage":"Hide from homepage")+'</button></div></div>'}).join("")+'</div></article>';
+ html+='<article class="ccp-card" style="margin-top:1rem"><h3>Course catalog — '+totalTopics+' topics</h3>'
+  +'<p class="ccp-note">Every level, trending AI course, language track and the DSA flagship, Basic → Expert. Search topics across the whole catalog.</p>'
+  +'<label class="ccp-label" for="cca-catsearch">Search courses and topics</label><input class="ccp-input" id="cca-catsearch" type="search" placeholder="e.g. transformers, window functions, pointers">'
+  +'<div id="cca-catlist" style="margin-top:.6rem"></div></article>';
+ $("#cca-body").innerHTML=html;
+ $("#cca-annsave").onclick=function(){var ss=site();ss.announcement=$("#cca-ann").value.trim().slice(0,300);saveSite(ss);
+  try{sessionStorage.removeItem("cc-ann-dismissed")}catch(e){}
+  $("#cca-annmsg").textContent=ss.announcement?"Announcement saved ✓ It now shows on the homepage.":"Announcement cleared — no banner on the homepage.";ccToast("Announcement saved")};
+ $("#cca-annclear").onclick=function(){$("#cca-ann").value="";var ss=site();ss.announcement="";saveSite(ss);$("#cca-annmsg").textContent="Announcement cleared — no banner on the homepage."};
+ $("#cca-annview").onclick=function(){closePro();var hb=document.querySelector('button[aria-label="CodeClimb home"]');if(hb)hb.click();window.scrollTo(0,0);setTimeout(applySite,250)};
+ $$("[data-feat]").forEach(function(b){b.onclick=function(){var ss=site();var i=ss.featured.indexOf(b.dataset.feat);if(i>-1)ss.featured.splice(i,1);else ss.featured.push(b.dataset.feat);saveSite(ss);adminContent();ccToast("Homepage updated")}});
+ $$("[data-hide]").forEach(function(b){b.onclick=function(){var ss=site();var i=ss.hidden.indexOf(b.dataset.hide);if(i>-1)ss.hidden.splice(i,1);else ss.hidden.push(b.dataset.hide);saveSite(ss);adminContent();ccToast("Homepage updated")}});
+ function renderCatalog(q){
+  q=(q||"").trim().toLowerCase();var out="",shownTopics=0,matchCourses=0;
+  COURSE_GROUPS.forEach(function(group){
+   var groupHTML="";
+   group[1].forEach(function(id){
+    var topics=catalogTopics(id);
+    var name=CATALOG_NAMES[id]||id;
+    var matches=q?topics.filter(function(t){return t.title.toLowerCase().indexOf(q)>-1||name.toLowerCase().indexOf(q)>-1}):topics;
+    if(q&&!matches.length)return;
+    matchCourses++;
+    if(q){
+     var cap=matches.slice(0,40);shownTopics+=cap.length;
+     groupHTML+='<div class="ccp-stage"><h4>'+esc(name)+'</h4><p class="ccp-note">'+matches.length+' matching topic(s) of '+topics.length+'</p><ul class="cca-topics">'
+      +cap.map(function(t){return '<li>'+esc(t.title)+' <span class="ccp-note">('+esc(t.seg)+')</span></li>'}).join("")+'</ul>'
+      +(matches.length>40?'<p class="ccp-note">… and '+(matches.length-40)+' more in this course. Refine the search to see them.</p>':"")+'</div>';
+    }else{
+     var segs={};topics.forEach(function(t){(segs[t.seg]=segs[t.seg]||[]).push(t)});
+     groupHTML+='<details class="cca-details"><summary>'+esc(name)+' — '+topics.length+' topics</summary>'
+      +["Basic","Intermediate","Advanced","Expert"].filter(function(sg){return segs[sg]}).map(function(sg){
+        return '<div class="cca-seg">'+sg+' · '+segs[sg].length+'</div><ul class="cca-topics">'+segs[sg].map(function(t){return '<li>'+esc(t.title)+'</li>'}).join("")+'</ul>'}).join("")
+      +'</details>';
+    }
+   });
+   if(groupHTML)out+='<h4 style="margin:1.1rem 0 .2rem">'+esc(group[0])+'</h4>'+groupHTML;
+  });
+  $("#cca-catlist").innerHTML=out||'<p>No course or topic matches "'+esc(q)+'". Try a shorter word.</p>';
+  if(q&&out)$("#cca-catlist").insertAdjacentHTML("afterbegin",'<p class="ccp-note">'+matchCourses+' course(s) match · showing '+shownTopics+' topic(s).</p>');
+ }
+ renderCatalog("");
+ $("#cca-catsearch").oninput=function(){renderCatalog(this.value)};
+}
+
+/* ----- 4. Doubts & feedback inbox ----- */
+function adminInbox(){
+ var d=db();d.reports=d.reports||[];
+ var nameOf=function(uid){if(uid==null)return "Guest";var u=d.users.find(function(x){return x.id===uid});return u?u.name+" ("+u.email+")":"Profile #"+uid};
+ var doubts=d.doubts.slice().reverse();
+ var html='<article class="ccp-card"><h3>Doubts inbox ('+doubts.length+')</h3>'
+  +'<p class="ccp-note">Doubts students saved from lessons on this device. Mark resolved once answered (for example in class or over WhatsApp), or delete spam.</p>'
+  +'<div class="ccp-row"><button class="ccp-btn" id="cca-inboxcsv">Export doubts & reports CSV</button></div>'
+  +'<div class="cca-list">'
+  +(doubts.length?doubts.map(function(x){
+     return '<div class="ccp-stage" style="margin-top:0"><h4>'+esc(x.lessonTitle||x.lessonId||"Lesson doubt")+(x.resolved?' <span class="ccp-pill on">Resolved ✓</span>':' <span class="ccp-pill">Open</span>')+'</h4>'
+     +'<p>'+esc(x.message)+'</p><p class="ccp-note">From '+esc(nameOf(x.userId))+' · '+esc(fmtDate(x.createdAt))+'</p>'
+     +'<div class="ccp-row"><button class="ccp-btn" data-doubt-resolve="'+x.id+'">'+(x.resolved?"Reopen":"Mark resolved")+'</button>'
+     +'<button class="ccp-btn danger" data-doubt-delete="'+x.id+'">Delete</button></div></div>'}).join("")
+    :'<p>No doubts saved on this device yet. When a student saves a doubt from a lesson, it lands here.</p>')
+  +'</div></article>';
+ html+='<article class="ccp-card" style="margin-top:1rem"><h3>Translation reports ('+d.reports.length+')</h3>'
+  +'<p class="ccp-note">Telugu / Hindi translation problems reported from lessons on this device.</p><div class="cca-list">'
+  +(d.reports.length?d.reports.map(function(r,i){
+     return '<div class="ccp-stage" style="margin-top:0"><h4>'+esc(r.language||"Translation")+' · '+esc(r.lessonId||"lesson")+(r.resolved?' <span class="ccp-pill on">Resolved ✓</span>':' <span class="ccp-pill">Open</span>')+'</h4>'
+     +'<p>'+esc(r.note||"(no note)")+'</p><p class="ccp-note">From '+esc(nameOf(r.userId))+'</p>'
+     +'<div class="ccp-row"><button class="ccp-btn" data-report-resolve="'+i+'">'+(r.resolved?"Reopen":"Mark resolved")+'</button>'
+     +'<button class="ccp-btn danger" data-report-delete="'+i+'">Delete</button></div></div>'}).join("")
+    :'<p>No translation reports on this device yet.</p>')
+  +'</div></article>';
+ $("#cca-body").innerHTML=html;
+ $$("[data-doubt-resolve]").forEach(function(b){b.onclick=function(){var dd=db();var x=dd.doubts.find(function(y){return String(y.id)===b.dataset.doubtResolve});if(x){x.resolved=!x.resolved;saveDb(dd);adminInbox()}}});
+ $$("[data-doubt-delete]").forEach(function(b){b.onclick=function(){var dd=db();dd.doubts=dd.doubts.filter(function(y){return String(y.id)!==b.dataset.doubtDelete});saveDb(dd);adminInbox();ccToast("Doubt deleted")}});
+ $$("[data-report-resolve]").forEach(function(b){b.onclick=function(){var dd=db();dd.reports=dd.reports||[];var r=dd.reports[Number(b.dataset.reportResolve)];if(r){r.resolved=!r.resolved;saveDb(dd);adminInbox()}}});
+ $$("[data-report-delete]").forEach(function(b){b.onclick=function(){var dd=db();dd.reports=dd.reports||[];dd.reports.splice(Number(b.dataset.reportDelete),1);saveDb(dd);adminInbox();ccToast("Report deleted")}});
+ $("#cca-inboxcsv").onclick=function(){
+  var lines=[["Type","Lesson","From","Date","Status","Message"].map(csvCell).join(",")];
+  d.doubts.forEach(function(x){lines.push(["Doubt",x.lessonTitle||x.lessonId||"",nameOf(x.userId),x.createdAt||"",x.resolved?"Resolved":"Open",x.message||""].map(csvCell).join(","))});
+  (d.reports||[]).forEach(function(r){lines.push(["Translation report ("+(r.language||"")+ ")",r.lessonId||"",nameOf(r.userId),"",r.resolved?"Resolved":"Open",r.note||""].map(csvCell).join(","))});
+  downloadFile("codeclimb-inbox-this-device.csv",lines.join("\n"),"text/csv");ccToast("Inbox CSV downloaded")};
+}
+
+/* ----- 5. Certificates ----- */
+function adminCertificates(){
+ var d=db();
+ var holder=function(c){var u=d.users.find(function(x){return x.id===c.userId});return u?u.name+" ("+u.email+")":"Profile #"+c.userId};
+ var certs=d.certificates.slice().reverse();
+ $("#cca-body").innerHTML='<article class="ccp-card"><h3>Check a certificate ID</h3>'
+  +'<label class="ccp-label" for="cca-certcheck">Certificate ID</label><input class="ccp-input" id="cca-certcheck" placeholder="e.g. CC-ABC123-1XY">'
+  +'<div class="ccp-row"><button class="ccp-btn primary" id="cca-certcheckbtn">Check</button></div>'
+  +'<p class="ccp-note" id="cca-certcheckout" role="status"></p></article>'
+  +'<article class="ccp-card" style="margin-top:1rem"><h3>Certificates issued on this device ('+certs.length+')</h3>'
+  +'<p class="ccp-note">Issued only after a passed level test. Revoking marks the certificate revoked in the public check view on this device; the backend registry will make revocation global once deployed.</p>'
+  +'<div class="cca-list">'
+  +(certs.length?certs.map(function(c){
+     return '<div class="ccp-stage" style="margin-top:0"><h4>'+esc(c.certId)+(c.revoked?' <span class="ccp-pill" style="color:var(--danger);border-color:var(--danger)">Revoked</span>':' <span class="ccp-pill on">Active</span>')+'</h4>'
+     +'<div class="cca-fields"><div class="cca-field"><span>Student</span><b>'+esc(holder(c))+'</b></div>'
+     +'<div class="cca-field"><span>Course</span><b>Level '+c.level+'</b></div>'
+     +'<div class="cca-field"><span>Score</span><b>'+c.score+'/'+c.total+'</b></div>'
+     +'<div class="cca-field"><span>Issued</span><b>'+esc(fmtDate(c.issuedAt))+'</b></div></div>'
+     +(c.revoked&&c.revokedAt?'<p class="ccp-note">Revoked '+esc(fmtDate(c.revokedAt))+'</p>':"")
+     +'<div class="ccp-row"><button class="ccp-btn '+(c.revoked?"":"danger")+'" data-cert-toggle="'+esc(c.certId)+'">'+(c.revoked?"Restore certificate":"Revoke certificate")+'</button></div></div>'}).join("")
+    :'<p>No certificates issued on this device yet. They appear here automatically when a student passes a level test.</p>')
+  +'</div></article>';
+ $("#cca-certcheckbtn").onclick=function(){
+  var id=$("#cca-certcheck").value.trim().toUpperCase();var out=$("#cca-certcheckout");
+  if(!id){out.textContent="Enter a certificate ID first.";return}
+  var c=db().certificates.find(function(x){return x.certId.toUpperCase()===id});
+  if(!c){out.textContent="Not found in this device's records. (Device-local check only — backend registry verification is not live yet.)";return}
+  out.textContent=(c.revoked?"REVOKED — ":"Active — ")+c.certId+": "+holder(c)+", Level "+c.level+" ("+c.score+"/"+c.total+"), issued "+fmtDate(c.issuedAt)+(c.revoked&&c.revokedAt?", revoked "+fmtDate(c.revokedAt):"")+"."};
+ $$("[data-cert-toggle]").forEach(function(b){b.onclick=function(){var dd=db();var c=dd.certificates.find(function(x){return x.certId===b.dataset.certToggle});
+  if(c){c.revoked=!c.revoked;c.revokedAt=c.revoked?new Date().toISOString():null;saveDb(dd);adminCertificates();ccToast(c.revoked?"Certificate revoked":"Certificate restored")}}});
+}
+
+/* ----- 6. Practice / quiz manager ----- */
+function adminPractice(){
+ var p=pro(),s=site();
+ var dayIndex=Math.floor(Date.now()/86400000)%DSA.length;var daily=DSA[dayIndex];
+ var byLevel={};DSA.forEach(function(x){byLevel[x.level]=(byLevel[x.level]||0)+1});
+ var dailyDone=readJSON("cc-daily",[]);
+ $("#cca-body").innerHTML='<div class="cca-stats">'
+  +'<div class="cca-stat"><b>'+DSA.length+'</b><span>DSA problems ('+Object.keys(byLevel).map(function(k){return byLevel[k]+" "+k}).join(" · ")+')</span></div>'
+  +'<div class="cca-stat"><b>'+MCQ.length+'</b><span>MCQ test questions</span></div>'
+  +'<div class="cca-stat"><b>'+p.solved.length+'</b><span>DSA solved on this device</span></div>'
+  +'<div class="cca-stat"><b>'+p.scores.length+'</b><span>MCQ attempts on this device</span></div>'
+  +'<div class="cca-stat"><b>'+dailyDone.length+'</b><span>daily challenges done</span></div></div>'
+  +'<article class="ccp-card" style="margin-top:1rem"><div class="ccp-kicker">Today\'s daily challenge · '+esc(daily.level)+'</div><h3>'+esc(daily.name)+'</h3><p>'+esc(daily.desc)+'</p>'
+  +'<p class="ccp-note">Rotates automatically every day from the DSA set. Solved so far: '+(p.solved.length?esc(p.solved.join(", ")):"none yet")+'.</p>'
+  +(p.scores.length?'<p class="ccp-note">Recent MCQ scores: '+p.scores.slice(-5).map(function(x){return x.score+"/"+x.total+" ("+fmtDate(x.at)+")"}).join(" · ")+'</p>':"")
+  +'</article>'
+  +'<article class="ccp-card" style="margin-top:1rem"><h3>Custom challenge of the day</h3>'
+  +'<p class="ccp-note">Your own challenge text, shown in the Practice hub above today\'s DSA problem on this device. Great for class homework: "Solve Two Sum in Python and bring your code tomorrow."</p>'
+  +'<label class="ccp-label" for="cca-challenge">Challenge text</label><textarea class="ccp-area" id="cca-challenge" maxlength="400" placeholder="e.g. Today: finish Python loops lesson + solve Reverse String">'+esc(s.customChallenge)+'</textarea>'
+  +'<div class="ccp-row"><button class="ccp-btn primary" id="cca-chsave">Save challenge</button><button class="ccp-btn" id="cca-chclear">Clear</button><button class="ccp-btn" id="cca-chview">View in Practice hub</button></div>'
+  +'<p class="ccp-note" id="cca-chmsg" role="status"></p></article>';
+ $("#cca-chsave").onclick=function(){var ss=site();ss.customChallenge=$("#cca-challenge").value.trim().slice(0,400);saveSite(ss);$("#cca-chmsg").textContent=ss.customChallenge?"Challenge saved ✓ It now shows in the Practice hub.":"Challenge cleared.";ccToast("Challenge saved")};
+ $("#cca-chclear").onclick=function(){$("#cca-challenge").value="";var ss=site();ss.customChallenge="";saveSite(ss);$("#cca-chmsg").textContent="Challenge cleared."};
+ $("#cca-chview").onclick=function(){currentTab="practice";renderTabs();render()};
+}
+
+/* ----- 7. Data tools ----- */
+var DEVICE_KEYS=["cc-db-v1","cc-guest","cc-pro-v1","cc-daily","cc-boss","cc-interview","cc-known-topics","cc-roadmap","cc-roadmap-done","cc-freezes","cc-site-v1","cc-theme","cc-ai-provider"];
+function adminData(){
+ var rows=[],total=0;
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);var v=localStorage.getItem(k)||"";var bytes=(k.length+v.length)*2;total+=bytes;rows.push([k,bytes])}}catch(e){}
+ rows.sort(function(a,b){return b[1]-a[1]});
+ function kb(b){return b<1024?b+" B":(b/1024).toFixed(1)+" KB"}
+ $("#cca-body").innerHTML='<article class="ccp-card"><h3>Export device data</h3>'
+  +'<p class="ccp-note">Downloads a JSON backup of this browser\'s CodeClimb data: profiles, progress, certificates, doubts, reports and site settings. Your AI API key and login session are <strong>never</strong> included. The file does contain salted password hashes — keep it private like a password.</p>'
+  +'<div class="ccp-row"><button class="ccp-btn primary" id="cca-export">Export all data (JSON)</button></div></article>'
+  +'<article class="ccp-card" style="margin-top:1rem"><h3>Import device data</h3>'
+  +'<p class="ccp-note">Restore a CodeClimb export file. This overwrites the matching data in this browser — export first if unsure.</p>'
+  +'<label class="ccp-label" for="cca-importfile">Export file (.json)</label><input class="ccp-input" id="cca-importfile" type="file" accept=".json,application/json">'
+  +'<div id="cca-importbox"></div><p class="ccp-note" id="cca-importmsg" role="status"></p></article>'
+  +'<article class="ccp-card" style="margin-top:1rem"><h3>Storage usage on this device</h3>'
+  +'<p class="ccp-note">Total CodeClimb browser storage: <strong>'+kb(total)+'</strong> (browsers typically allow about 5 MB per site).</p>'
+  +rows.map(function(r){return '<div class="cca-barrow"><span class="nm">'+esc(r[0])+'</span><span class="cca-track"><i style="width:'+(total?Math.max(2,Math.round(r[1]/total*100)):0)+'%"></i></span><span class="vl">'+kb(r[1])+'</span></div>'}).join("")
+  +'</article>'
+  +'<article class="ccp-card" style="margin-top:1rem"><h3>Reset device data</h3>'
+  +'<p class="ccp-note">Deletes profiles, progress, certificates, doubts, reports and site settings <strong>in this browser only</strong> — like a fresh install. Your admin password stays, so you can log back in. This cannot be undone; export first if you may need the data.</p>'
+  +'<label class="ccp-label" for="cca-resetword2">Type RESET to enable the button</label><input class="ccp-input" id="cca-resetword2" autocomplete="off" placeholder="RESET">'
+  +'<div class="ccp-row"><button class="ccp-btn danger" id="cca-resetdata" disabled>Reset this device\'s data</button></div></article>';
+ $("#cca-export").onclick=function(){
+  var data={};DEVICE_KEYS.forEach(function(k){try{var v=localStorage.getItem(k);if(v!==null)data[k]=v}catch(e){}});
+  var payload={app:"codeclimb-device-export",version:1,exportedAt:new Date().toISOString(),note:"Device-local CodeClimb data. Contains salted password hashes; keep private. AI API key and session intentionally excluded.",data:data};
+  downloadFile("codeclimb-device-export.json",JSON.stringify(payload,null,2),"application/json");ccToast("Device data exported")};
+ var pendingImport=null;
+ $("#cca-importfile").onchange=function(){
+  var f=this.files&&this.files[0];var msg=$("#cca-importmsg"),box=$("#cca-importbox");box.innerHTML="";pendingImport=null;
+  if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+   try{
+    var obj=JSON.parse(String(reader.result));
+    if(!obj||obj.app!=="codeclimb-device-export"||!obj.data||typeof obj.data!=="object")throw new Error("shape");
+    var keys=Object.keys(obj.data).filter(function(k){return DEVICE_KEYS.indexOf(k)>-1&&typeof obj.data[k]==="string"});
+    if(!keys.length)throw new Error("empty");
+    pendingImport={obj:obj,keys:keys};
+    box.innerHTML='<p class="ccp-note">File from '+esc(fmtDate(obj.exportedAt))+' with '+keys.length+' data section(s): '+esc(keys.join(", "))+'.</p>'
+     +'<div class="ccp-row"><button class="ccp-btn danger" id="cca-importgo">Overwrite this device with the file</button></div>';
+    $("#cca-importgo").onclick=function(){
+     pendingImport.keys.forEach(function(k){try{localStorage.setItem(k,pendingImport.obj.data[k])}catch(e){}});
+     try{localStorage.removeItem("cc-token")}catch(e){}
+     msg.textContent="Import complete ✓ Reloading so every page uses the restored data…";
+     setTimeout(function(){location.reload()},900)};
+   }catch(e){msg.textContent="That file is not a valid CodeClimb device export. Nothing was changed."}
+  };
+  reader.readAsText(f)};
+ $("#cca-resetword2").oninput=function(){$("#cca-resetdata").disabled=this.value.trim()!=="RESET"};
+ $("#cca-resetdata").onclick=function(){
+  DEVICE_KEYS.concat(["cc-token"]).forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});
+  try{sessionStorage.removeItem("cc-ann-dismissed")}catch(e){}
+  ccToast("Device data reset. Reloading…");setTimeout(function(){location.reload()},900)};
+}
+
+/* ----- 8. Settings ----- */
+function adminSettings(){
+ var s=site(),cred=adminCred()||{};
+ $("#cca-body").innerHTML='<article class="ccp-card"><h3>Site identity</h3>'
+  +'<label class="ccp-label" for="cca-sitename">Site name</label><input class="ccp-input" id="cca-sitename" maxlength="40" value="'+esc(s.siteName)+'">'
+  +'<label class="ccp-label" for="cca-tagline">Tagline</label><input class="ccp-input" id="cca-tagline" maxlength="90" value="'+esc(s.tagline)+'">'
+  +'<p class="ccp-note">Shown in the browser tab title, the Pro/Admin header and maintenance messages on this device.</p>'
+  +'<div class="ccp-row"><button class="ccp-btn primary" id="cca-idsave">Save identity</button></div>'
+  +'<p class="ccp-note" id="cca-idmsg" role="status"></p></article>'
+  +'<article class="ccp-card" style="margin-top:1rem"><h3>Maintenance mode</h3>'
+  +'<label class="cca-check"><input type="checkbox" id="cca-maint" aria-label="Maintenance mode on" '+(s.maintenance?"checked":"")+'><span><strong>Maintenance mode on</strong> — shows a maintenance banner on this device.</span></label>'
+  +'<label class="cca-check"><input type="checkbox" id="cca-maintblock" aria-label="Block learning during maintenance" '+(s.maintenanceBlock?"checked":"")+' '+(s.maintenance?"":"disabled")+'><span><strong>Block learning during maintenance</strong> — students see a maintenance screen instead of lessons. Admin stays reachable so you can switch it off. Leave unchecked to keep learning open with just the banner.</span></label>'
+  +'<p class="ccp-note" id="cca-maintmsg" role="status"></p></article>'
+  +'<article class="ccp-card" style="margin-top:1rem"><h3>Admin security</h3>'
+  +'<p class="ccp-note">Admin password set '+(cred.createdAt?esc(fmtDate(cred.createdAt)):"on this device")+(cred.resetAt?" · last reset "+esc(fmtDate(cred.resetAt)):"")+'. Stored only as a salted SHA-256 hash.</p>'
+  +'<label class="ccp-label" for="cca-timeout">Session timeout (minutes of inactivity)</label>'
+  +'<select class="ccp-select" id="cca-timeout">'+[5,15,30,60].map(function(m){return '<option value="'+m+'"'+((cred.timeoutMin||15)===m?" selected":"")+'>'+m+' minutes</option>'}).join("")+'</select>'
+  +'<form id="cca-changepass"><label class="ccp-label" for="cca-curpass">Current admin password</label><input class="ccp-input" id="cca-curpass" type="password" required autocomplete="current-password">'
+  +'<label class="ccp-label" for="cca-newpass3">New admin password (8+)</label><input class="ccp-input" id="cca-newpass3" type="password" required minlength="8" autocomplete="new-password">'
+  +'<label class="ccp-label" for="cca-newpass4">Confirm new password</label><input class="ccp-input" id="cca-newpass4" type="password" required minlength="8" autocomplete="new-password">'
+  +'<div class="ccp-row"><button class="ccp-btn primary" type="submit">Change admin password</button><button class="ccp-btn danger" type="button" id="cca-logout2">Logout</button></div>'
+  +'<p class="ccp-note" id="cca-passmsg" role="status"></p></form></article>';
+ $("#cca-idsave").onclick=function(){var ss=site();var name=$("#cca-sitename").value.trim(),tag=$("#cca-tagline").value.trim();
+  if(name.length<2){$("#cca-idmsg").textContent="Site name needs at least 2 characters.";return}
+  ss.siteName=name.slice(0,40);ss.tagline=(tag||"Climb from Zero to AI Engineer").slice(0,90);saveSite(ss);
+  $("#cca-idmsg").textContent="Identity saved ✓ Tab title and headers updated.";ccToast("Site identity saved")};
+ function maintChanged(){var ss=site();ss.maintenance=$("#cca-maint").checked;ss.maintenanceBlock=ss.maintenance&&$("#cca-maintblock").checked;saveSite(ss);
+  $("#cca-maintblock").disabled=!ss.maintenance;
+  $("#cca-maintmsg").textContent=ss.maintenance?(ss.maintenanceBlock?"Maintenance ON and learning is blocked on this device. Admin panel stays open for you.":"Maintenance banner ON — learning stays open."):"Maintenance mode off.";
+  ccToast(ss.maintenance?"Maintenance mode on":"Maintenance mode off")}
+ $("#cca-maint").onchange=maintChanged;$("#cca-maintblock").onchange=maintChanged;
+ $("#cca-timeout").onchange=function(){var c=adminCred();if(c){c.timeoutMin=Number(this.value);writeJSON("cc-admin-v1",c);adminTouch();ccToast("Session timeout: "+this.value+" minutes")}};
+ $("#cca-logout2").onclick=function(){adminLogout()};
+ $("#cca-changepass").onsubmit=function(e){e.preventDefault();
+  var cur=$("#cca-curpass").value,n1=$("#cca-newpass3").value,n2=$("#cca-newpass4").value,msg=$("#cca-passmsg");
+  if(n1.length<8){msg.textContent="New password needs at least 8 characters.";return}
+  if(n1!==n2){msg.textContent="New passwords do not match.";return}
+  var c=adminCred();if(!c){msg.textContent="No admin password found on this device.";return}
+  sha(c.salt+":"+cur).then(function(hash){
+   if(hash!==c.hash){msg.textContent="Current password is incorrect. Nothing changed.";return}
+   var salt=rand(16);sha(salt+":"+n1).then(function(h2){c.salt=salt;c.hash=h2;c.changedAt=new Date().toISOString();writeJSON("cc-admin-v1",c);adminTouch();msg.textContent="Admin password changed ✓";ccToast("Admin password changed")})})};
+}
+try{var aqs=new URLSearchParams(location.search);if(aqs.get("admin")!==null)setTimeout(function(){openPro("admin")},600)}catch(e){}
+
 var scheduled=false;
 function schedule(){if(scheduled)return;scheduled=true;setTimeout(function(){scheduled=false;try{injectHome()}catch(e){}},120)}
 new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
 schedule();
 try{var qs=new URLSearchParams(location.search);var verifyId=qs.get("verify");if(verifyId){var certData={name:qs.get("name")||"",level:qs.get("level"),score:qs.get("score"),total:qs.get("total"),date:qs.get("date")||"",sig:qs.get("sig")||""};setTimeout(function(){openPro("certificates");renderCertificates(verifyId,certData.sig?certData:null)},600)}}catch(e){}
-window.CodeClimbPro={open:openPro,close:closePro};
+window.CodeClimbPro={open:openPro,close:closePro,openAdmin:function(){openPro("admin")}};
 })();
 </script>
 
