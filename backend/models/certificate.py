@@ -36,12 +36,24 @@ def list_certificates(user_id):
     )
 
 
+def revoke_certificate(certificate_id, admin_user_id, reason=None):
+    execute(
+        "UPDATE certificates SET revoked_at = ?, revoked_by = ?, "
+        "revoke_reason = ? WHERE id = ?",
+        (utcnow_iso(), admin_user_id, reason, certificate_id),
+    )
+    return get_certificate(certificate_id)
+
+
 def public_certificate(certificate):
+    revoked = bool(certificate.get("revoked_at"))
     return {
         "id": certificate["id"],
         "student_name": certificate["student_name"],
         "course_id": certificate["course_id"],
         "course_name": certificate["course_name"],
         "issued_at": certificate["issued_at"],
-        "valid": True,
+        "revoked_at": certificate.get("revoked_at"),
+        "revoke_reason": certificate.get("revoke_reason"),
+        "valid": not revoked,
     }
